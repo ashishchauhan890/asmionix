@@ -7,3 +7,7 @@ Thumbs.db
 .venv/
 __pycache__/
 data/
+
+# Kept locally, not published: brand source files and the layout reference
+brand_assets/
+clone website assets/

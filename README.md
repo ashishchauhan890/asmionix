@@ -5,7 +5,7 @@ A single-page, scroll-driven site for **Asmionix**, which builds AI agents and a
 - **Frontend** (`frontend/`): plain HTML, CSS and JavaScript (ES modules), with no build step.
 - **Backend** (`backend/`): Python + Flask. It serves the frontend, saves the two forms to SQLite and emails you every new audit request.
 
-The layout and animations come from an earlier clone (the NUVA reference in `clone website assets/`). The brand, which covers the palette, Satoshi + Instrument Serif type, logo, copy and artwork, comes from `brand_assets/`.
+The brand, which covers the palette, Satoshi + Instrument Serif type, logo, copy and artwork, comes from the Asmionix brand guidelines. The source files (`brand_assets/`) and the original layout reference (`clone website assets/`) are kept locally and are not part of this repository; everything the site needs is already in `frontend/assets/`.
 
 ## Run it
 
@@ -95,8 +95,6 @@ New requests flow through `AuditNotifier.on_new_audit()` in `backend/notify.py`.
 │   └── tests/                  test_api.py, test_notify.py
 ├── data/                       asmionix.db and outbox/ (created at runtime, gitignored)
 ├── .env / .env.example         SMTP settings (only .env.example is committed)
-├── brand_assets/               Asmionix brand guidelines, logo sources and website content
-├── clone website assets/       The reference this site's layout was built from
 ├── serve.mjs, screenshot.mjs   Static preview server and Puppeteer screenshot helper
 └── CLAUDE.md                   Build rules for Claude Code
 ```
