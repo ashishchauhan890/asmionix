@@ -1,0 +1,17 @@
+/* ============ FORMULA ============ */
+.formula{position:relative;z-index:2;background:var(--green);color:#EAE6FE;min-height:100vh;display:grid;grid-template-columns:.95fr 1.05fr;align-items:center;
+  gap:var(--s6);padding:var(--s9) var(--gx)}
+.formula .eyebrow{color:var(--gold)}
+.formula h2{margin:22px 0 22px;font:700 var(--fs-h3)/1.02 var(--f-display);letter-spacing:-.045em;color:#EBE8FE}
+.formula h2 em{font-family:var(--f-serif);font-style:italic;font-weight:400;color:var(--gold);letter-spacing:-.01em}
+.count{font-variant-numeric:tabular-nums;display:inline-block;min-width:1.15em}
+.formula p{max-width:40ch;margin:0;color:rgba(234,230,254,.78);font-size:var(--fs-body)}
+.formula .note{display:flex;align-items:center;gap:8px;margin-top:22px;font-size:11px;color:rgba(234,230,254,.55)}
+.formula .note i{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 3px rgba(25,194,154,.2)}
+.orbit{position:relative;width:min(44vw,560px);aspect-ratio:1;justify-self:center}
+.orbit-ring{position:absolute;inset:8%;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(234,230,254,.17)}
+.orbit-bottle{position:absolute;left:50%;top:50%;width:25%;transform:translate(-50%,-50%);z-index:5;filter:drop-shadow(0 26px 30px rgba(0,0,0,.35))}
+.orbit-chip{position:absolute;left:50%;top:50%;display:flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:#EFECFE;color:var(--ink);
+  font:600 clamp(10.5px,.9vw,13px)/1 var(--f-body);white-space:nowrap;box-shadow:0 10px 20px -10px rgba(0,0,0,.45);will-change:transform}
+.orbit-chip i{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 2.5px rgba(25,194,154,.18)}
+.orbit-chip small{font-size:.82em;font-weight:500;color:var(--night)}

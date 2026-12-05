@@ -1,0 +1,36 @@
+/* ============ SVG ART ============ */
+.bottle-svg{display:block;width:100%;height:auto;overflow:visible}
+
+
+/* ============ HERO ============ */
+.hero{position:relative;height:100vh;min-height:620px;background:var(--cream-hero);overflow:hidden;z-index:1}
+/* centred layout: badge + headline above the container, description + button below it */
+.hero-inner{position:absolute;inset:0;transform-origin:50% 70%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:clamp(78px,11vh,110px) var(--gx) clamp(20px,4vh,44px);text-align:center}
+.hero-glow{position:absolute;left:50%;top:58%;width:min(82vw,1200px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;
+  background:radial-gradient(closest-side,rgba(213,210,249,.62),rgba(213,210,249,.25) 52%,rgba(213,210,249,0) 78%)}
+.hero-badge{position:relative;display:inline-flex;align-items:center;gap:8px;margin:0 0 clamp(12px,2vh,20px);padding:7px 14px 7px 10px;
+  border-radius:999px;background:rgba(255,255,255,.42);box-shadow:inset 0 0 0 1px rgba(9,8,29,.1);font:500 10px/1 var(--f-body);letter-spacing:.15em;color:var(--green)}
+.hero-badge svg{width:13px;height:13px;color:var(--orange)}
+.hero-title{position:relative;display:flex;flex-wrap:wrap;justify-content:center;column-gap:.26em;
+  font:800 clamp(40px,min(6.4vw,9.4vh),112px)/.95 var(--f-display);letter-spacing:-.05em;color:var(--green)}
+.hero-a,.hero-b{margin:0}
+.hero-b .line{padding:0 .1em .06em;margin:0 -.1em -.06em}
+.hero-b .acc{font-family:var(--f-serif);font-style:italic;font-weight:400;font-size:1.06em;letter-spacing:-.02em;color:var(--orange)}
+.line{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.line>span{display:block}
+.hero-stage{position:relative;flex:0 1 auto;min-height:0;margin:clamp(14px,2.6vh,30px) 0 clamp(14px,2.4vh,28px)}
+.hero-bottle{height:clamp(190px,40vh,430px);aspect-ratio:240/400;
+  filter:drop-shadow(0 34px 34px rgba(32,20,164,.2)) drop-shadow(0 8px 10px rgba(32,20,164,.12))}
+.hero-bottle .bottle-svg{width:100%;height:100%}
+.hero-cap{position:absolute;filter:drop-shadow(0 10px 10px rgba(27,17,140,.22))}
+.hero-cap.c1{right:calc(100% + 14px);top:52%;width:clamp(46px,5.4vw,96px)}
+.hero-cap.c2{left:calc(100% + 18px);top:30%;width:clamp(32px,3.8vw,64px)}
+.hero-cap.c3{left:calc(100% + 10px);top:72%;width:clamp(28px,3.2vw,56px)}
+.hero-copy{position:relative;display:flex;flex-direction:column;align-items:center;max-width:560px}
+.hero-copy p{margin:0 0 clamp(14px,2.2vh,22px);font-size:clamp(13px,1.1vw,17px);line-height:1.55;color:#2D2A3F;text-wrap:balance}
+.hero-copy p em{font-family:var(--f-serif);font-style:italic;font-size:1.08em}
+.hero-scroll{position:absolute;right:var(--gx);bottom:calc(6.5vh + 12px);display:flex;align-items:center;gap:10px;font:500 10px/1 var(--f-body);letter-spacing:.16em;color:var(--ink);margin:0}
+.mouse{width:14px;height:22px;border-radius:8px;box-shadow:inset 0 0 0 1.3px var(--ink);position:relative}
+.mouse::after{content:"";position:absolute;left:50%;top:5px;width:2px;height:5px;margin-left:-1px;border-radius:2px;background:var(--orange);animation:wheel 1.8s var(--ease-out) infinite}
+@keyframes wheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(6px);opacity:0}100%{opacity:0}}

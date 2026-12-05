@@ -1,0 +1,21 @@
+/* ============ SUNLIGHT ============ */
+.sun{position:relative;z-index:2;height:100vh;background:var(--cream-2)}
+.sun-stage{position:absolute;inset:0;overflow:hidden}
+.sun-eyebrow{position:absolute;left:0;right:0;top:44%;text-align:center}
+.sun-media,.sun-rim{position:absolute;left:50%;top:50%;will-change:transform,clip-path}
+.sun-rim{background:#F2EFFE;box-shadow:0 30px 60px rgba(39,32,78,.25)}
+.sun-inner{position:absolute;inset:0}
+.sun-photo{position:absolute;left:50%;top:50%;object-fit:cover}
+.sun-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(9,7,18,.18) 60%,rgba(7,6,14,.55));pointer-events:none}
+.sun-tint{position:absolute;inset:0;background:#8980EF;mix-blend-mode:multiply;opacity:.16;pointer-events:none}
+.sun-text{position:absolute;left:50%;top:50%;width:min(92vw,900px);text-align:center;color:#F8F7FF;isolation:isolate}
+/* soft Void veil so the headline reads over the blueprint hub (fades with the text) */
+.sun-text::before{content:"";position:absolute;left:-18%;right:-18%;top:-60%;bottom:-60%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(8,7,26,.88),rgba(8,7,26,.62) 50%,rgba(8,7,26,0))}
+.sun-text .eyebrow{color:rgba(248,247,255,.85);font-size:9.5px;margin-bottom:14px}
+.sun-text h2{margin:0;font:700 clamp(36px,5.6vw,100px)/1 var(--f-display);letter-spacing:-.045em;text-shadow:0 2px 30px rgba(14,12,28,.25)}
+.sun-text h2 span{display:block}
+.sun-text h2 em{font-family:var(--f-serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.sun-green{position:absolute;inset:0;background:var(--green);opacity:0}
+.ph-label{position:absolute;padding:5px 10px;border-radius:999px;background:rgba(10,8,20,.35);color:rgba(248,247,255,.85);font:500 10px/1 var(--f-body);letter-spacing:.04em;pointer-events:none}
+.sun-inner .ph-label{left:50%;top:50%;transform:translate(-50%,calc(-50vh + 84px))}
+.fw-crop .ph-label{right:calc(34px + 18px);bottom:calc(34px + 18px)}

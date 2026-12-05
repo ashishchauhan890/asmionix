@@ -1,0 +1,14 @@
+{
+  "name": "asmionix-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Asmionix site: HTML/CSS/JS frontend (frontend/) + Python Flask backend (backend/). Node is only used for screenshot tooling.",
+  "type": "module",
+  "scripts": {
+    "static-preview": "node serve.mjs",
+    "screenshot": "node screenshot.mjs"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.0.0"
+  }
+}

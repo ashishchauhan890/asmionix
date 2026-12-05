@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="assets/icons/favicon.png">
+<title>Asmionix: AI agents and automated workflows for small businesses</title>
+<meta name="description" content="Asmionix builds AI agents that answer leads, follow up with clients and handle the busywork, so small businesses save money and grow revenue. Book a free workflow audit.">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+<a href="#main" class="sr-only">Skip to content</a>
+
+<!-- ============ SVG LIBRARY: agent container, task tokens, icons ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gCap" x1="0" x2="1"><stop offset="0" stop-color="#1A1380"/><stop offset=".16" stop-color="#3F33D6"/><stop offset=".38" stop-color="#8F80FF"/><stop offset=".55" stop-color="#5B4FE9"/><stop offset=".85" stop-color="#3A2FCB"/><stop offset="1" stop-color="#1D1590"/></linearGradient>
+    <linearGradient id="gCapTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3FF" stop-opacity=".95"/><stop offset="1" stop-color="#5B4FE9" stop-opacity="0"/></linearGradient>
+    <linearGradient id="gGlass" x1="0" x2="1"><stop offset="0" stop-color="#9F98CC" stop-opacity=".6"/><stop offset=".06" stop-color="#fff" stop-opacity=".5"/><stop offset=".16" stop-color="#E8E5F8" stop-opacity=".3"/><stop offset=".5" stop-color="#E2DFF5" stop-opacity=".3"/><stop offset=".86" stop-color="#DFDBF3" stop-opacity=".36"/><stop offset=".96" stop-color="#B8B2DC" stop-opacity=".72"/><stop offset="1" stop-color="#A39CCE" stop-opacity=".8"/></linearGradient>
+    <linearGradient id="gGlassV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".12" stop-color="#fff" stop-opacity="0"/><stop offset=".9" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#7D76B0" stop-opacity=".35"/></linearGradient>
+    <filter id="fFrost" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.1"/></filter>
+    <filter id="fFrostB" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="2.6"/></filter>
+    <linearGradient id="gPo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A99DFF"/><stop offset=".45" stop-color="#5B4FE9"/><stop offset="1" stop-color="#2A1FB0"/></linearGradient>
+    <linearGradient id="gPc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#EEEBFD"/><stop offset="1" stop-color="#BDB6E2"/></linearGradient>
+    <linearGradient id="gPm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7EEBCF"/><stop offset=".45" stop-color="#19C29A"/><stop offset="1" stop-color="#0B7A5F"/></linearGradient>
+    <clipPath id="cBody"><path d="M46 58H194C218 58 229 72 231 100C233 126 233 156 233 186V358C233 386 220 398 192 398H48C20 398 7 386 7 358V186C7 156 7 126 9 100C11 72 22 58 46 58Z"/></clipPath>
+    <!-- the agent container: frosted glass holding app and task tiles -->
+    <g id="bottleBody">
+      <rect x="40" y="46" width="160" height="18" rx="4" fill="#DCD8F2"/>
+      <rect x="40" y="46" width="160" height="18" rx="4" fill="url(#gGlass)"/>
+      <path d="M46 58H194C218 58 229 72 231 100C233 126 233 156 233 186V358C233 386 220 398 192 398H48C20 398 7 386 7 358V186C7 156 7 126 9 100C11 72 22 58 46 58Z" fill="#CFCAEB"/>
+      <g clip-path="url(#cBody)"><g class="bottle-pills-back" filter="url(#fFrostB)" opacity=".85"></g><g class="bottle-pills" filter="url(#fFrost)"></g></g>
+      <path d="M46 58H194C218 58 229 72 231 100C233 126 233 156 233 186V358C233 386 220 398 192 398H48C20 398 7 386 7 358V186C7 156 7 126 9 100C11 72 22 58 46 58Z" fill="url(#gGlass)"/>
+      <path d="M46 58H194C218 58 229 72 231 100C233 126 233 156 233 186V358C233 386 220 398 192 398H48C20 398 7 386 7 358V186C7 156 7 126 9 100C11 72 22 58 46 58Z" fill="url(#gGlassV)"/>
+      <rect x="18" y="110" width="9" height="230" rx="4.5" fill="#fff" opacity=".42"/>
+      <g transform="translate(120 146)" fill="none" stroke-linecap="round" stroke-width="4.2"><path d="M-13-9H-8.5C-5.5-9-4-7.5 0 0C-4 7.5-5.5 9-8.5 9H-13" stroke="#08071A"/><path d="M13-9H8.5C5.5-9 4-7.5 0 0C4 7.5 5.5 9 8.5 9H13" stroke="#5B4FE9"/><circle r="3.8" fill="#19C29A" stroke="#fff" stroke-width="1.4"/></g>
+      <text x="120" y="172" text-anchor="middle" font-family="Satoshi, sans-serif" font-weight="700" font-size="6.4" letter-spacing="1.1" fill="#1B1650">AI WORKFLOW AGENT</text>
+      <text x="120" y="212" text-anchor="middle" font-family="Satoshi, sans-serif" font-weight="900" font-size="38" letter-spacing="-1.6" fill="#08071A">asmionix</text>
+      <text x="120" y="234" text-anchor="middle" font-family="Satoshi, sans-serif" font-weight="700" font-size="12" letter-spacing="-.2" fill="#08071A">Always-on agent</text>
+      <text x="120" y="252" text-anchor="middle" font-family="Instrument Serif, serif" font-style="italic" font-size="11.5" fill="#2A1FB0" opacity=".9">Where your business connects.</text>
+      <path d="M86 372V318A34 34 0 0 1 154 318V372Z" fill="#5B4FE9"/>
+      <path d="M86 372V318A34 34 0 0 1 154 318V372Z" fill="url(#gGlassV)" opacity=".6"/>
+      <circle cx="120" cy="312" r="6.2" fill="#19C29A" opacity=".3"/><circle cx="120" cy="312" r="3.4" fill="#19C29A" stroke="#F5F3FF" stroke-width="1"/>
+      <text x="120" y="338" text-anchor="middle" font-family="Satoshi, sans-serif" font-weight="700" font-size="6.6" letter-spacing=".8" fill="#F5F3FF">24/7</text>
+      <text x="120" y="347" text-anchor="middle" font-family="Satoshi, sans-serif" font-weight="700" font-size="6" letter-spacing=".8" fill="#F5F3FF">ALWAYS ON</text>
+    </g>
+    <g id="bottleCap">
+      <rect x="26" y="2" width="188" height="52" rx="10" fill="url(#gCap)"/>
+      <rect x="28" y="3" width="184" height="14" rx="7" fill="url(#gCapTop)"/>
+      <rect x="44" y="24" width="152" height="14" rx="7" fill="#0A0640" opacity=".28"/>
+      <g><circle cx="58" cy="31" r="3.2" fill="#19C29A"/><circle cx="72" cy="31" r="3.2" fill="#19C29A"/><circle cx="86" cy="31" r="3.2" fill="#19C29A" opacity=".55"/><circle cx="100" cy="31" r="3.2" fill="#C9C1FF" opacity=".55"/></g>
+      <rect x="122" y="28.5" width="62" height="5" rx="2.5" fill="#E3DEFF" opacity=".45"/>
+      <rect x="26" y="47" width="188" height="7" rx="3.5" fill="#0A0640" opacity=".38"/>
+    </g>
+    <!-- task chip: a "done" notification (floating in the hero and CTA, the single agent token in the story) -->
+    <linearGradient id="gCo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A99DFF"/><stop offset=".45" stop-color="#5B4FE9"/><stop offset="1" stop-color="#2A1FB0"/></linearGradient>
+    <linearGradient id="gCy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#ECE9FF"/></linearGradient>
+    <symbol id="capsule" viewBox="0 0 120 44">
+      <rect x="1" y="1" width="118" height="42" rx="21" fill="url(#gCy)" stroke="#D6D0FF" stroke-width="1.2"/>
+      <circle cx="22" cy="22" r="15" fill="url(#gCo)"/>
+      <path d="M15.5 22.5 20 27l8.5-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="45" y="13" width="48" height="7" rx="3.5" fill="#08071A" opacity=".85"/>
+      <rect x="45" y="25" width="34" height="6" rx="3" fill="#8F80FF" opacity=".7"/>
+      <circle cx="104" cy="16.5" r="4.2" fill="#19C29A"/>
+      <rect x="10" y="4" width="90" height="4" rx="2" fill="#fff" opacity=".8"/>
+    </symbol>
+    <!-- ============ AI tool logos: icons (24×24) + white chips (100×36) that pour out of the agent container ============ -->
+    <linearGradient id="gCodex" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4F8BFF"/><stop offset=".55" stop-color="#5B4FE9"/><stop offset="1" stop-color="#8A3BFF"/></linearGradient>
+    <symbol id="ic-claude-code" viewBox="0 0 24 24"><path d="M14.4 11.8L22.6 11.3M13.9 13.4L18.7 17.1M13.3 14.0L17.9 20.8M11.7 14.4L11.0 20.3M10.9 14.2L7.4 21.5M9.8 12.9L4.3 15.3M9.6 12.2L1.4 12.7M10.1 10.6L5.3 6.9M10.7 10.0L6.1 3.2M12.3 9.6L13.0 3.7M13.1 9.8L16.6 2.5M14.2 11.1L19.7 8.7" stroke="#D97757" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M15.6 18.4h4" stroke="#08071A" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="ic-claude" viewBox="0 0 24 24"><path d="M14.4 11.8L22.6 11.3M13.9 13.4L18.7 17.1M13.3 14.0L17.9 20.8M11.7 14.4L11.0 20.3M10.9 14.2L7.4 21.5M9.8 12.9L4.3 15.3M9.6 12.2L1.4 12.7M10.1 10.6L5.3 6.9M10.7 10.0L6.1 3.2M12.3 9.6L13.0 3.7M13.1 9.8L16.6 2.5M14.2 11.1L19.7 8.7" stroke="#D97757" stroke-width="2.4" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="ic-codex" viewBox="0 0 24 24"><g fill="url(#gCodex)"><circle cx="9" cy="9" r="5.2"/><circle cx="15" cy="8.4" r="5"/><circle cx="17.6" cy="13.6" r="4.8"/><circle cx="12.2" cy="17" r="5"/><circle cx="6.6" cy="14.2" r="4.8"/><circle cx="12" cy="12" r="6"/></g><path d="M7.6 10.2 10.1 12.4 7.6 14.6M11.8 14.8h4" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-sheets" viewBox="0 0 24 24"><path d="M5.5 1.5h9.5l5.5 5.5v14a1.5 1.5 0 0 1-1.5 1.5h-13.5A1.5 1.5 0 0 1 4 21V3a1.5 1.5 0 0 1 1.5-1.5z" fill="#34A853"/><path d="M15 1.5V7h5.5z" fill="#188038"/><rect x="7.2" y="10.6" width="9.6" height="7.6" rx=".6" fill="#fff"/><path d="M7.2 14.4h9.6M12 10.6v7.6" stroke="#34A853" stroke-width="1.4"/></symbol>
+    <symbol id="ic-n8n" viewBox="0 0 24 24"><g fill="none" stroke="#EA4B71" stroke-width="2" stroke-linecap="round"><circle cx="3.6" cy="12" r="2.1"/><circle cx="10" cy="12" r="2.1"/><circle cx="20.2" cy="6.4" r="2.1"/><circle cx="20.2" cy="17.6" r="2.1"/><path d="M5.7 12h2.2M12.1 12h1.6c2 0 2-5.6 4.4-5.6M13.7 12c2 0 2 5.6 4.4 5.6"/></g></symbol>
+    <symbol id="ic-gmail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.2" fill="#fff" stroke="#E3DEFF" stroke-width=".8"/><path d="M3.6 7.2v10.6" stroke="#4285F4" stroke-width="2.6" stroke-linecap="round"/><path d="M20.4 7.2v10.6" stroke="#34A853" stroke-width="2.6" stroke-linecap="round"/><path d="M3.6 7.2 12 13.6l8.4-6.4" fill="none" stroke="#EA4335" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20.4" cy="7.2" r="1.3" fill="#FBBC04"/></symbol>
+    <symbol id="ic-whatsapp" viewBox="0 0 24 24"><circle cx="12.4" cy="11.6" r="9.2" fill="#25D366"/><path d="M4.8 16.6 3 21.4l5.2-1.6z" fill="#25D366"/><path d="M9.3 7.6c-.7.4-1.1 1.3-.8 2.4.9 2.6 2.9 4.6 5.5 5.5 1.1.3 2 0 2.4-.7l.3-.6-2.2-1.2-.9.9c-1.2-.5-2.2-1.5-2.7-2.7l.9-.9-1.2-2.2z" fill="#fff"/></symbol>
+    <symbol id="ic-slack" viewBox="0 0 24 24"><rect x="9.4" y="2.4" width="3.6" height="9.4" rx="1.8" fill="#36C5F0"/><rect x="12.2" y="9.4" width="9.4" height="3.6" rx="1.8" fill="#2EB67D"/><rect x="11" y="12.2" width="3.6" height="9.4" rx="1.8" fill="#ECB22E"/><rect x="2.4" y="11" width="9.4" height="3.6" rx="1.8" fill="#E01E5A"/></symbol>
+    <symbol id="ic-notion" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3.6" fill="#fff" stroke="#08071A" stroke-width="1.6"/><path d="M8.6 16.6V7.4l6.8 9.2V7.4" fill="none" stroke="#08071A" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="ic-calendar" viewBox="0 0 24 24"><rect x="3" y="3.6" width="18" height="17.4" rx="3" fill="#fff" stroke="#4285F4" stroke-width="1.6"/><path d="M3.8 8.4h16.4" stroke="#4285F4" stroke-width="3.2"/><text x="12" y="18.4" text-anchor="middle" font-family="Satoshi, sans-serif" font-weight="900" font-size="8" fill="#4285F4">31</text></symbol>
+    <symbol id="ic-agent" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#19C29A"/><path d="M12 8.2V6.2" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="5.6" r="1.2" fill="#fff"/><rect x="6.6" y="8.4" width="10.8" height="8.6" rx="2.6" fill="#fff"/><circle cx="10" cy="12.6" r="1.2" fill="#08071A"/><circle cx="14" cy="12.6" r="1.2" fill="#08071A"/><rect x="4.8" y="11.2" width="1.6" height="3" rx=".8" fill="#fff"/><rect x="17.6" y="11.2" width="1.6" height="3" rx=".8" fill="#fff"/></symbol>
+    <symbol id="ic-crm" viewBox="0 0 24 24"><g fill="none" stroke="#5B4FE9" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19c.7-3.2 3.1-5 6-5s5.3 1.8 6 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M17 14c2.2 0 3.6 1.4 4 3.6"/></g></symbol>
+    <symbol id="ic-invoice" viewBox="0 0 24 24"><g fill="none" stroke="#5B4FE9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.8h12v18.4l-2.4-1.5-2.4 1.5-2.4-1.5-2.4 1.5L6 19.7z"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/></g></symbol>
+    <symbol id="ic-form" viewBox="0 0 24 24"><g fill="none" stroke="#5B4FE9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M7 9l1.6 1.6L11.4 7.8M13.6 9.2H17M7 15h10"/></g></symbol>
+    <symbol id="tool-claude-code" viewBox="0 0 100 36"><rect x="1" y="1" width="98" height="34" rx="17" fill="#fff" stroke="#DCD6FF" stroke-width="1.2"/><use href="#ic-claude-code" x="7" y="7" width="22" height="22"/><text x="35" y="22.4" font-family="Satoshi, sans-serif" font-weight="700" font-size="11" fill="#08071A" textLength="57" lengthAdjust="spacingAndGlyphs">Claude Code</text></symbol>
+    <symbol id="tool-claude" viewBox="0 0 100 36"><rect x="1" y="1" width="98" height="34" rx="17" fill="#fff" stroke="#DCD6FF" stroke-width="1.2"/><use href="#ic-claude" x="7" y="7" width="22" height="22"/><text x="35" y="22.4" font-family="Satoshi, sans-serif" font-weight="700" font-size="12.5" fill="#08071A">Claude</text></symbol>
+    <symbol id="tool-codex" viewBox="0 0 100 36"><rect x="1" y="1" width="98" height="34" rx="17" fill="#fff" stroke="#DCD6FF" stroke-width="1.2"/><use href="#ic-codex" x="7" y="7" width="22" height="22"/><text x="35" y="22.4" font-family="Satoshi, sans-serif" font-weight="700" font-size="12.5" fill="#08071A">Codex</text></symbol>
+    <symbol id="tool-sheets" viewBox="0 0 100 36"><rect x="1" y="1" width="98" height="34" rx="17" fill="#fff" stroke="#DCD6FF" stroke-width="1.2"/><use href="#ic-sheets" x="7" y="7" width="22" height="22"/><text x="35" y="22.4" font-family="Satoshi, sans-serif" font-weight="700" font-size="10.5" fill="#08071A" textLength="58" lengthAdjust="spacingAndGlyphs">Google Sheets</text></symbol>
+    <symbol id="tool-n8n" viewBox="0 0 100 36"><rect x="1" y="1" width="98" height="34" rx="17" fill="#fff" stroke="#DCD6FF" stroke-width="1.2"/><use href="#ic-n8n" x="7" y="7" width="22" height="22"/><text x="35" y="22.4" font-family="Satoshi, sans-serif" font-weight="700" font-size="13" fill="#08071A">n8n</text></symbol>
+    <symbol id="tool-agent" viewBox="0 0 100 36"><rect x="1" y="1" width="98" height="34" rx="17" fill="#fff" stroke="#DCD6FF" stroke-width="1.2"/><use href="#ic-agent" x="7" y="7" width="22" height="22"/><text x="35" y="22.4" font-family="Satoshi, sans-serif" font-weight="700" font-size="12" fill="#08071A">AI Agent</text></symbol>
+    <symbol id="tool-gmail" viewBox="0 0 100 36"><rect x="1" y="1" width="98" height="34" rx="17" fill="#fff" stroke="#DCD6FF" stroke-width="1.2"/><use href="#ic-gmail" x="7" y="7" width="22" height="22"/><text x="35" y="22.4" font-family="Satoshi, sans-serif" font-weight="700" font-size="12.5" fill="#08071A">Gmail</text></symbol>
+    <symbol id="tool-whatsapp" viewBox="0 0 100 36"><rect x="1" y="1" width="98" height="34" rx="17" fill="#fff" stroke="#DCD6FF" stroke-width="1.2"/><use href="#ic-whatsapp" x="7" y="7" width="22" height="22"/><text x="35" y="22.4" font-family="Satoshi, sans-serif" font-weight="700" font-size="11.5" fill="#08071A" textLength="56" lengthAdjust="spacingAndGlyphs">WhatsApp</text></symbol>
+    <symbol id="tool-slack" viewBox="0 0 100 36"><rect x="1" y="1" width="98" height="34" rx="17" fill="#fff" stroke="#DCD6FF" stroke-width="1.2"/><use href="#ic-slack" x="7" y="7" width="22" height="22"/><text x="35" y="22.4" font-family="Satoshi, sans-serif" font-weight="700" font-size="12.5" fill="#08071A">Slack</text></symbol>
+    <symbol id="tool-notion" viewBox="0 0 100 36"><rect x="1" y="1" width="98" height="34" rx="17" fill="#fff" stroke="#DCD6FF" stroke-width="1.2"/><use href="#ic-notion" x="7" y="7" width="22" height="22"/><text x="35" y="22.4" font-family="Satoshi, sans-serif" font-weight="700" font-size="12.5" fill="#08071A">Notion</text></symbol>
+    <symbol id="tool-calendar" viewBox="0 0 100 36"><rect x="1" y="1" width="98" height="34" rx="17" fill="#fff" stroke="#DCD6FF" stroke-width="1.2"/><use href="#ic-calendar" x="7" y="7" width="22" height="22"/><text x="35" y="22.4" font-family="Satoshi, sans-serif" font-weight="700" font-size="11.5" fill="#08071A" textLength="52" lengthAdjust="spacingAndGlyphs">Calendar</text></symbol>
+    <!-- hub: the connected-system mark (mint centre, four linked nodes) -->
+    <symbol id="sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5.5 5.5 12 12M18.5 5.5 12 12M5.5 18.5 12 12M18.5 18.5 12 12"/><circle cx="4.5" cy="4.5" r="2.2"/><circle cx="19.5" cy="4.5" r="2.2"/><circle cx="4.5" cy="19.5" r="2.2"/><circle cx="19.5" cy="19.5" r="2.2"/></g><circle cx="12" cy="12" r="3.6" fill="#19C29A"/></symbol>
+    <symbol id="burst" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 9 20 20M31 9 20 20M9 31 20 20M31 31 20 20"/><circle cx="7" cy="7" r="4"/><circle cx="33" cy="7" r="4"/><circle cx="7" cy="33" r="4"/><circle cx="33" cy="33" r="4"/></g><circle cx="20" cy="20" r="6" fill="currentColor"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 12 12"><path d="M2 6.4 4.8 9 10 3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 12 12"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 18 18"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M9 2 3.5 4v4.5c0 3.4 2.3 6.1 5.5 7.5 3.2-1.4 5.5-4.1 5.5-7.5V4z"/><path d="M6.5 9l1.8 1.8L11.8 7" stroke-linecap="round"/></g></symbol>
+    <symbol id="i-leaf" viewBox="0 0 18 18"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="6" r="2.6"/><path d="M3.5 15.5c.6-2.8 2.8-4.5 5.5-4.5s4.9 1.7 5.5 4.5"/><path d="M14 3.5l1 1 2-2"/></g></symbol>
+    <symbol id="i-bolt" viewBox="0 0 16 16"><path d="M9 1.5 3.5 9H8l-1 5.5L12.5 7H8z" fill="currentColor"/></symbol>
+    <symbol id="i-search" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5" stroke-linecap="round"/></g></symbol>
+    <symbol id="i-up" viewBox="0 0 12 12"><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-map" viewBox="0 0 18 18"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="4" cy="4.5" r="2"/><circle cx="14" cy="9" r="2"/><circle cx="4" cy="13.5" r="2"/><path d="M6 4.5h2.5c1.5 0 2 1 2.5 2.2M6 13.5h2.5c1.5 0 2-1 2.5-2.2"/></g></symbol>
+    <symbol id="i-cal" viewBox="0 0 18 18"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="13" height="12" rx="2.5"/><path d="M2.5 7.5h13M6 2v3M12 2v3M7 11l1.5 1.5L11.5 10"/></g></symbol>
+    <symbol id="i-spark" viewBox="0 0 18 18"><path d="M9 2c.6 3.6 2.4 5.4 6 6-3.6.6-5.4 2.4-6 6-.6-3.6-2.4-5.4-6-6 3.6-.6 5.4-2.4 6-6z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 18 18"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 15.5h13"/><path d="M4 12l3.5-3.5 2.5 2.5L15 5.5"/><path d="M11.5 5.5H15V9"/></g></symbol>
+  </defs>
+</svg>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <nav class="nav-pill" aria-label="Main">
+    <a class="nav-logo" href="#top" data-scroll aria-label="Asmionix, back to top"><img class="logo-full" src="assets/images/brand/logo-fullcolor.png" alt="" width="480" height="112"><img class="logo-rev" src="assets/images/brand/logo-reversed.png" alt="" width="480" height="112"></a>
+    <ul class="nav-links">
+      <li><a href="#story" data-scroll>How it works</a></li>
+      <li><a href="#formula" data-scroll>Results</a></li>
+      <li><a href="#ritual" data-scroll>Process</a></li>
+      <li><a href="#faq" data-scroll>FAQ</a></li>
+    </ul>
+    <a class="nav-buy" href="#audit" data-scroll>Book a free audit <span class="nav-buy-sub"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+  </nav>
+</header>
+
+<main id="main">
+<!-- ============ HERO ============ -->
+<section class="hero" id="top" aria-labelledby="heroTitle">
+  <div class="hero-inner">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <p class="hero-badge"><svg aria-hidden="true"><use href="#sun"/></svg>ASMIONIX AI AGENTS</p>
+    <h1 class="sr-only" id="heroTitle">One agent. Every workflow.</h1>
+    <div class="hero-title" aria-hidden="true">
+      <div class="hero-a"><span class="line"><span>One agent.</span></span></div>
+      <div class="hero-b"><span class="line"><span><span class="acc">Every</span> workflow.</span></span></div>
+    </div>
+    <div class="hero-stage">
+      <div class="hero-bottle" aria-hidden="true"><svg class="bottle-svg" viewBox="0 0 240 400"><use href="#bottleBody"/><use href="#bottleCap"/></svg></div>
+      <svg class="hero-cap c1" viewBox="0 0 120 44" aria-hidden="true" style="transform:rotate(-6deg)"><use href="#capsule"/></svg>
+      <svg class="hero-cap c2" viewBox="0 0 120 44" aria-hidden="true" style="transform:rotate(64deg)"><use href="#capsule"/></svg>
+      <svg class="hero-cap c3" viewBox="0 0 120 44" aria-hidden="true" style="transform:rotate(78deg)"><use href="#capsule"/></svg>
+    </div>
+    <div class="hero-copy">
+      <p>AI agents that answer leads, follow up with clients and handle the busywork, so you save money and grow revenue. Your tools, <em>finally</em> connected.</p>
+      <a class="btn btn-orange" href="#ritual" data-scroll>See how it works <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <p class="hero-scroll" aria-hidden="true"><span class="mouse"></span>SCROLL TO CONNECT</p>
+  </div>
+</section>
+
+<!-- ============ STORY: scattered tools → one agent → container → AI tools pour out ============ -->
+<section class="story" id="story" aria-label="Why one agent">
+  <div class="st-stage">
+    <h2 class="st-h st-h1">The average business runs <em>nine</em> tools<br>and nine logins.</h2>
+    <div aria-hidden="true">
+      <span class="st-chip"><svg viewBox="0 0 24 24"><use href="#ic-gmail"/></svg>Gmail</span>
+      <span class="st-chip far"><svg viewBox="0 0 24 24"><use href="#ic-whatsapp"/></svg>WhatsApp</span>
+      <span class="st-chip far"><svg viewBox="0 0 24 24"><use href="#ic-sheets"/></svg>Sheets</span>
+      <span class="st-chip"><svg viewBox="0 0 24 24"><use href="#ic-crm"/></svg>CRM</span>
+      <span class="st-chip far"><svg viewBox="0 0 24 24"><use href="#ic-calendar"/></svg>Calendar</span>
+      <span class="st-chip"><svg viewBox="0 0 24 24"><use href="#ic-invoice"/></svg>Invoices</span>
+      <span class="st-chip"><svg viewBox="0 0 24 24"><use href="#ic-form"/></svg>Forms</span>
+      <span class="st-chip"><svg viewBox="0 0 24 24"><use href="#ic-slack"/></svg>Slack</span>
+      <span class="st-chip"><svg viewBox="0 0 24 24"><use href="#ic-notion"/></svg>Notion</span>
+    </div>
+    <h2 class="st-h st-h2">Asmionix runs <em>one</em> agent.</h2>
+    <h2 class="st-h st-h3">Open it. <em>Everything’s</em> connected.</h2>
+    <div class="st-floor" aria-hidden="true"></div>
+    <div class="st-capdisc" aria-hidden="true"></div>
+    <div class="st-pour" id="pour" aria-hidden="true"></div>
+    <div class="st-bottle" aria-hidden="true"><span class="b-ratio"></span>
+      <svg class="b-body" viewBox="0 0 240 400"><use href="#bottleBody"/></svg>
+      <svg class="b-cap" viewBox="0 0 240 400"><use href="#bottleCap"/></svg>
+    </div>
+    <svg class="st-capsule" viewBox="0 0 120 44" aria-hidden="true"><use href="#capsule"/></svg>
+    <div class="st-glass"><h2>Map. Build. <em>Automate.</em></h2><p>Claude, Codex, n8n and your everyday tools, working as one team.</p></div>
+    <ul class="st-features">
+      <li><span class="tag-idx">[01]</span><h3>Connected</h3><p>Gmail, WhatsApp, Sheets and your CRM, working as one system.</p></li>
+      <li><span class="tag-idx">[02]</span><h3>Always on</h3><p>Agents reply to leads and send follow-ups 24/7, even after hours.</p></li>
+      <li><span class="tag-idx">[03]</span><h3>Built to fit</h3><p>Designed around how your business already works. Nothing to replace.</p></li>
+      <li><span class="tag-idx">[04]</span><h3>Measured</h3><p>Every agent reports hours saved and money earned, in plain numbers.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ ONE SYSTEM (expanding blueprint) ============ -->
+<section class="sun" id="sunlight" aria-label="Built for your business">
+  <div class="sun-stage">
+    <p class="eyebrow sun-eyebrow">STEP INSIDE THE SYSTEM</p>
+    <div class="sun-rim" aria-hidden="true"></div>
+    <div class="sun-media">
+      <div class="sun-inner">
+        <img class="sun-photo" data-img="meadow" alt="A blueprint of one connected system: tool cards on either side linked by indigo connectors to a mint hub">
+        <div class="sun-tint"></div>
+        <div class="sun-shade"></div>
+        <div class="sun-text">
+          <p class="eyebrow">MAPPED, BUILT AND RUN FOR YOU</p>
+          <h2><span class="s1">Built for your business.</span><span class="s2"><em>Running</em> in one system.</span></h2>
+        </div>
+        <div class="sun-green"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESULTS ============ -->
+<section class="formula" id="formula" data-nav-dark aria-labelledby="formulaTitle">
+  <div>
+    <p class="eyebrow">THE RESULTS</p>
+    <!-- Sample stat from the brand guidelines. Replace with your own client numbers. -->
+    <h2 id="formulaTitle"><span class="count" id="count">31</span> hours back.<br><em>Zero</em> busywork.</h2>
+    <p>One agent handles the repeat work across your tools — lead replies, follow-ups, invoices and reports — so your team gets its week back.</p>
+    <p class="note"><i></i>Results from a 12-person service business, first 90 days</p>
+  </div>
+  <div class="orbit" id="orbit">
+    <div class="orbit-ring" aria-hidden="true"></div>
+    <svg class="orbit-bottle bottle-svg" viewBox="0 0 240 400" aria-hidden="true"><use href="#bottleBody"/><use href="#bottleCap"/></svg>
+    <ul class="sr-only"><li>Lead replies, 24/7</li><li>Follow-ups, automatic</li><li>Invoices, sent on time</li><li>Bookings, synced</li><li>Reports, weekly</li><li>CRM updates, live</li><li>Review requests, sent</li><li>Content, drafted</li></ul>
+    <span class="orbit-chip" aria-hidden="true"><i></i>Lead replies <small>24/7</small></span>
+    <span class="orbit-chip" aria-hidden="true"><i></i>Follow-ups <small>auto</small></span>
+    <span class="orbit-chip" aria-hidden="true"><i></i>Invoices <small>on time</small></span>
+    <span class="orbit-chip" aria-hidden="true"><i></i>Bookings <small>synced</small></span>
+    <span class="orbit-chip" aria-hidden="true"><i></i>Reports <small>weekly</small></span>
+    <span class="orbit-chip" aria-hidden="true"><i></i>CRM updates <small>live</small></span>
+    <span class="orbit-chip" aria-hidden="true"><i></i>Reviews <small>requested</small></span>
+    <span class="orbit-chip" aria-hidden="true"><i></i>Content <small>drafted</small></span>
+  </div>
+</section>
+
+<!-- ============ LESS BUSYWORK ============ -->
+<section class="fewer" aria-labelledby="fewerTitle">
+  <div class="fw-bg" aria-hidden="true"><img data-img="portrait" alt=""></div>
+  <div class="fw-crop">
+    <img data-img="portrait" alt="A small-business owner at their desk with a laptop open, calm and unhurried">
+    <div class="fw-tint"></div>
+    <div class="fw-shade"></div>
+    <span class="ph-label">Photo placeholder · business owner at their desk, laptop open</span>
+    <h2 class="fw-h" id="fewerTitle"><span class="l1">Less busywork.</span><span class="l2"><em>More</em> business.</span></h2>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<section class="marquee dome" aria-label="What your agent handles, and how we work">
+  <p class="sr-only">Lead replies, follow-ups, invoices, bookings, CRM sync, reports, WhatsApp, email, reviews, onboarding. No jargon, always on, built to fit, human in control, measured in hours, your data stays yours, support included.</p>
+  <div class="mq-row mq-1" aria-hidden="true"></div>
+  <div class="mq-row mq-2" aria-hidden="true"></div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="ritual" id="ritual" aria-labelledby="ritualTitle">
+  <div class="rt-stage">
+    <div class="rt-head">
+      <p class="eyebrow">THE PROCESS</p>
+      <h2 id="ritualTitle">Thirty<br>days to<br>go <em class="acc">live.</em></h2>
+    </div>
+    <div class="rt-view">
+      <ol class="rt-track">
+        <li class="rt-card"><div class="rt-photo"><img data-img="ritual1" alt="Photo placeholder: an owner on an audit call with Asmionix" loading="lazy"></div>
+          <div class="rt-body"><span class="rt-tag">DAY 01</span><h3>Audit</h3><p>A free call to map your 3 most time-consuming tasks and what automating them could save.</p><span class="rt-ico" aria-hidden="true"><svg><use href="#i-search"/></svg></span></div></li>
+        <li class="rt-card"><div class="rt-photo"><img data-img="ritual2" alt="Photo placeholder: a workflow map on a whiteboard" loading="lazy"></div>
+          <div class="rt-body"><span class="rt-tag">DAY 07</span><h3>Build</h3><p>We build your agent around the tools you already use. No new logins for your team.</p><span class="rt-ico" aria-hidden="true"><svg><use href="#i-map"/></svg></span></div></li>
+        <li class="rt-card"><div class="rt-photo"><img data-img="ritual3" alt="Photo placeholder: a team training session" loading="lazy"></div>
+          <div class="rt-body"><span class="rt-tag">DAY 14</span><h3>Launch</h3><p>Your agent goes live. Your team gets training, and a human stays in control.</p><span class="rt-ico" aria-hidden="true"><svg><use href="#i-bolt"/></svg></span></div></li>
+        <li class="rt-card"><div class="rt-photo"><img data-img="ritual4" alt="Photo placeholder: a results report on a laptop" loading="lazy"></div>
+          <div class="rt-body"><span class="rt-tag">DAY 30</span><h3>Measure</h3><p>A plain-numbers report: hours returned, money saved, revenue added.</p><span class="rt-ico" aria-hidden="true"><svg><use href="#i-chart"/></svg></span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SWAP ============ -->
+<section class="swap" id="swap" aria-labelledby="swapTitle">
+  <p class="eyebrow">THE SWAP</p>
+  <h2 id="swapTitle">One agent vs. <em>the stack.</em></h2>
+  <p class="sub">Nine tools and manual handoffs, or one agent that connects them.</p>
+  <div class="sw-cards">
+    <article class="sw-card sw-shelf-card" aria-label="Separate tools, done by hand">
+      <ul class="tool-tiles" aria-label="Gmail, CRM, WhatsApp, Sheets, Calendar, Invoices, Forms, Slack and Notion">
+        <li class="tt" style="--r:-3deg;--y:4px"><span class="tt-ic"><svg><use href="#ic-gmail"/></svg></span><span class="tt-n">Gmail</span></li>
+        <li class="tt" style="--r:2deg;--y:-3px"><span class="tt-ic"><svg><use href="#ic-crm"/></svg></span><span class="tt-n">CRM</span></li>
+        <li class="tt" style="--r:-1deg;--y:6px"><span class="tt-ic"><svg><use href="#ic-whatsapp"/></svg></span><span class="tt-n">WhatsApp</span></li>
+        <li class="tt" style="--r:2deg;--y:-2px"><span class="tt-ic"><svg><use href="#ic-sheets"/></svg></span><span class="tt-n">Sheets</span></li>
+        <li class="tt" style="--r:-2deg;--y:3px"><span class="tt-ic"><svg><use href="#ic-calendar"/></svg></span><span class="tt-n">Calendar</span></li>
+        <li class="tt" style="--r:1deg;--y:-4px"><span class="tt-ic"><svg><use href="#ic-invoice"/></svg></span><span class="tt-n">Invoices</span></li>
+        <li class="tt" style="--r:-2deg;--y:5px"><span class="tt-ic"><svg><use href="#ic-form"/></svg></span><span class="tt-n">Forms</span></li>
+        <li class="tt" style="--r:3deg;--y:-1px"><span class="tt-ic"><svg><use href="#ic-slack"/></svg></span><span class="tt-n">Slack</span></li>
+        <li class="tt" style="--r:-1deg;--y:2px"><span class="tt-ic"><svg><use href="#ic-notion"/></svg></span><span class="tt-n">Notion</span></li>
+      </ul>
+      <span class="sw-label">SEPARATE TOOLS</span>
+      <p class="sw-big"><span class="strike">6–9<svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M3 22C25 14 60 9 97 6" fill="none" stroke="#5B4FE9" stroke-width="5" stroke-linecap="round"/></svg></span><small>tools to juggle</small></p>
+      <ul class="sw-rows">
+        <li>Lead reply time <b><span class="ic-x"><svg><use href="#i-x"/></svg></span>Hours</b></li>
+        <li>Logins to manage <b><span class="ic-x"><svg><use href="#i-x"/></svg></span>9</b></li>
+        <li>Missed follow-ups <b><span class="ic-x"><svg><use href="#i-x"/></svg></span>Often</b></li>
+        <li>Works after hours <b><span class="ic-x"><svg><use href="#i-x"/></svg></span>Rarely</b></li>
+      </ul>
+    </article>
+    <div class="sw-vs" aria-hidden="true">vs</div>
+    <article class="sw-card sw-agent" aria-label="One Asmionix agent">
+      <span class="sw-pill">Up to 31 hours back a week</span>
+      <div class="sw-agent-art" aria-hidden="true"><span class="sw-agent-tile"><svg><use href="#ic-agent"/></svg></span></div>
+      <span class="sw-label">ONE ASMIONIX AGENT</span>
+      <p class="sw-big">1<small>agent runs them all</small></p>
+      <ul class="sw-rows">
+        <li>Lead reply time <b><span class="ic-ok"><svg><use href="#i-check"/></svg></span>Seconds</b></li>
+        <li>Logins to manage <b><span class="ic-ok"><svg><use href="#i-check"/></svg></span>1</b></li>
+        <li>Missed follow-ups <b><span class="ic-ok"><svg><use href="#i-check"/></svg></span>None</b></li>
+        <li>Works after hours <b><span class="ic-ok"><svg><use href="#i-check"/></svg></span>24/7</b></li>
+      </ul>
+      <a class="btn btn-orange" href="#audit" data-scroll>Book a free audit</a>
+    </article>
+  </div>
+  <p class="foot-note">Figures are illustrative. Your free audit gives an estimate for your own business.</p>
+</section>
+
+<!-- ============ CLIENT RESULTS ============
+     PLACEHOLDER REVIEWS: the quotes are samples written for the layout, not real clients.
+     For each real client, replace: the quote, "Client name", the role/business and city, the photo
+     (assets/js/config/images.js, av1–av6), and delete the <span class="rv-sample">. Use real words and photos only with permission. -->
+<section class="reviews" id="reviews" aria-labelledby="reviewsTitle">
+  <div class="rv-grid">
+    <div class="rv-left">
+      <p class="eyebrow">CLIENT RESULTS</p>
+      <h2 id="reviewsTitle">Busywork, <em>rewritten.</em></h2>
+      <p>What changes when the repeat work runs itself, in our clients’ words.</p>
+      <div class="rv-people">
+        <div class="rv-faces"><img data-img="av1" alt=""><img data-img="av2" alt=""><img data-img="av3" alt=""><img data-img="av4" alt=""><img data-img="av5" alt=""><img data-img="av6" alt=""></div>
+        <small>Different businesses, different tools, <em>one agent.</em></small>
+      </div>
+      <div><a class="link-u" href="#audit" data-scroll>Book a free audit <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    </div>
+    <div class="rv-stack">
+      <article class="rv-card c-tan" style="--i:0"><div class="rv-top"><span class="rv-stars" role="img" aria-label="5 out of 5"><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><span class="rv-tag">Replaced 7 tools</span></div>
+        <blockquote>We used to copy every lead between seven tools by hand. Now the agent replies, logs it in the CRM and books the call.</blockquote>
+        <div class="rv-who"><img data-img="av1" alt="" width="44" height="44"><div><b>Client name</b><small>Owner, dental clinic · City</small></div><span class="rv-sample">Sample</span></div><span class="rv-dim"></span></article>
+      <article class="rv-card c-green" style="--i:1"><div class="rv-top"><span class="rv-stars" role="img" aria-label="5 out of 5"><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><span class="rv-tag">Always on</span></div>
+        <blockquote>Weekend enquiries used to wait until Monday. Now every WhatsApp lead gets a reply in under a minute, even at night.</blockquote>
+        <div class="rv-who"><img data-img="av2" alt="" width="44" height="44"><div><b>Client name</b><small>Founder, real estate agency · City</small></div><span class="rv-sample">Sample</span></div><span class="rv-dim"></span></article>
+      <article class="rv-card c-mustard" style="--i:2"><div class="rv-top"><span class="rv-stars" role="img" aria-label="5 out of 5"><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><span class="rv-tag">Plain numbers</span></div>
+        <blockquote>The monthly report shows exactly what the agent did: hours saved, follow-ups sent, revenue added. No jargon.</blockquote>
+        <div class="rv-who"><img data-img="av3" alt="" width="44" height="44"><div><b>Client name</b><small>Accounting consultant · City</small></div><span class="rv-sample">Sample</span></div><span class="rv-dim"></span></article>
+      <article class="rv-card c-orange" style="--i:3"><div class="rv-top"><span class="rv-stars" role="img" aria-label="5 out of 5"><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><span class="rv-tag">Paid on time</span></div>
+        <blockquote>Invoice reminders go out on schedule without anyone chasing. I haven’t sent a “just following up” email in months.</blockquote>
+        <div class="rv-who"><img data-img="av4" alt="" width="44" height="44"><div><b>Client name</b><small>Owner, retail store · City</small></div><span class="rv-sample">Sample</span></div><span class="rv-dim"></span></article>
+      <article class="rv-card c-cream" style="--i:4"><div class="rv-top"><span class="rv-stars" role="img" aria-label="5 out of 5"><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><span class="rv-tag">90 days in</span></div>
+        <blockquote>I expected a chatbot. We got a system that fits how we already work, and a team that stays on to improve it.</blockquote>
+        <div class="rv-who"><img data-img="av5" alt="" width="44" height="44"><div><b>Client name</b><small>Founder, marketing agency · City</small></div><span class="rv-sample">Sample</span></div><span class="rv-dim"></span></article>
+      <article class="rv-card c-green" style="--i:5"><div class="rv-top"><span class="rv-stars" role="img" aria-label="5 out of 5"><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><span class="rv-tag">Calmer weeks</span></div>
+        <blockquote>My team stopped doing copy-paste work and started calling clients back. Small change, surprisingly big difference.</blockquote>
+        <div class="rv-who"><img data-img="av6" alt="" width="44" height="44"><div><b>Client name</b><small>Owner, coaching business · City</small></div><span class="rv-sample">Sample</span></div><span class="rv-dim"></span></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FREE AUDIT ============
+     The form posts JSON to the Python backend (POST /api/audit, backend/app.py), which saves it to SQLite. -->
+<section class="buy" id="audit" aria-labelledby="auditTitle">
+  <div class="gallery">
+    <div class="g-main" id="gMain">
+      <span class="g-badge">Live in 30 days</span>
+      <img data-img="g1" class="on fit" alt="Your AI team, built for you: coding agents build and maintain your automations, and engines run them around the clock">
+      <img data-img="g2" class="fit" alt="From your data to finished content, on autopilot: an AI agent reads your goals, drafts the post and saves it to your sheet" loading="lazy">
+    </div>
+    <div class="g-thumbs" role="group" aria-label="How it works, in pictures">
+      <button class="g-thumb" type="button" aria-pressed="true" aria-label="Show image 1: your AI team"><img data-img="g1" class="fit" alt=""></button>
+      <button class="g-thumb" type="button" aria-pressed="false" aria-label="Show image 2: a workflow on autopilot"><img data-img="g2" class="fit" alt=""></button>
+    </div>
+  </div>
+  <div class="bb">
+    <p class="eyebrow">FREE WORKFLOW AUDIT · 30 MINUTES</p>
+    <h2 id="auditTitle">Find your busywork, <em>free.</em></h2>
+    <p>On our call we’ll map your 3 most time-consuming tasks and estimate what automating them could save you each month. No jargon, no obligation.</p>
+    <ul class="bb-tags"><li>30-minute call</li><li>Savings estimate</li><li>No obligation</li><li>India and worldwide</li></ul>
+    <form class="audit-form" id="auditForm" novalidate aria-labelledby="auditTitle">
+      <div class="fgrid">
+        <div class="fgrid c2">
+          <div class="field" data-req="text" data-key="name"><label class="sr-only" for="afName">Your name</label><input id="afName" placeholder="Your name" autocomplete="name" aria-describedby="afNameMsg"><p class="msg" id="afNameMsg">Enter your name.</p></div>
+          <div class="field" data-req="email" data-key="email"><label class="sr-only" for="afEmail">Work email</label><input id="afEmail" type="email" placeholder="Work email" autocomplete="email" aria-describedby="afEmailMsg"><p class="msg" id="afEmailMsg">Enter an email address like name@business.com.</p></div>
+        </div>
+        <div class="fgrid c2">
+          <div class="field" data-req="text" data-key="business"><label class="sr-only" for="afBusiness">Business name</label><input id="afBusiness" placeholder="Business name" autocomplete="organization" aria-describedby="afBusinessMsg"><p class="msg" id="afBusinessMsg">Enter your business name.</p></div>
+          <div class="field" data-req="select" data-key="country"><span class="lbl">Country</span><select id="afCountry" aria-label="Country" aria-describedby="afCountryMsg"><option value="">Select</option><option>India</option><option>United States</option><option>United Kingdom</option><option>Canada</option><option>Australia</option><option>United Arab Emirates</option><option>Singapore</option><option>Other</option></select><p class="msg" id="afCountryMsg">Select a country.</p></div>
+        </div>
+        <div class="fgrid c2">
+          <div class="field" data-req="select" data-key="team_size"><span class="lbl">Team size</span><select id="afTeam" aria-label="Team size" aria-describedby="afTeamMsg"><option value="">Select</option><option>Just me</option><option>2–10</option><option>11–50</option><option>51–200</option><option>200+</option></select><p class="msg" id="afTeamMsg">Select a team size.</p></div>
+          <div class="field" data-key="phone"><label class="sr-only" for="afPhone">Phone or WhatsApp (optional)</label><input id="afPhone" type="tel" placeholder="Phone or WhatsApp (optional)" autocomplete="tel" aria-describedby="afPhoneMsg"><p class="msg" id="afPhoneMsg">Enter a phone number with digits only, or leave it empty.</p></div>
+        </div>
+        <div class="field" data-req="text" data-key="tasks"><label class="sr-only" for="afTasks">Which tasks take your team the most time?</label><textarea id="afTasks" rows="3" placeholder="Which tasks take your team the most time? For example: replying to leads, chasing invoices, weekly reports" aria-describedby="afTasksMsg"></textarea><p class="msg" id="afTasksMsg">Tell us at least one task that takes your team time.</p></div>
+        <div class="hp" aria-hidden="true"><label for="afWebsite">Leave this field empty</label><input id="afWebsite" tabindex="-1" autocomplete="off"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="afNews">Email me one workflow idea a month</label>
+      <button class="btn btn-orange audit-submit" type="submit">Book my free audit <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <p class="form-status" id="auditStatus" aria-live="polite"></p>
+    </form>
+    <ul class="trust">
+      <li><svg aria-hidden="true"><use href="#i-search"/></svg>We reply within 1 business day</li>
+      <li><svg aria-hidden="true"><use href="#i-shield"/></svg>Your data stays yours</li>
+      <li><svg aria-hidden="true"><use href="#i-leaf"/></svg>Training and support included</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq" id="faq" aria-labelledby="faqTitle">
+  <div class="faq-left">
+    <p class="eyebrow">FAQ</p>
+    <h2 id="faqTitle">Questions, <em>answered.</em></h2>
+    <p>The short version of everything owners ask before their first audit.</p>
+    <div class="still">
+      <svg class="bottle-svg" viewBox="0 0 240 400" aria-hidden="true"><use href="#bottleBody"/><use href="#bottleCap"/></svg>
+      <div><b>Still deciding?</b><small>Start with a free workflow audit. No obligation.</small></div>
+      <a class="btn btn-orange" href="#audit" data-scroll>Book</a>
+    </div>
+  </div>
+  <ul class="qa-list" id="qaList">
+    <li class="qa open"><h3><button class="qa-q" type="button" aria-expanded="true" aria-controls="qa1" id="qb1"><span class="qa-n">01</span>What does an AI agent actually do?<span class="qa-i" aria-hidden="true"></span></button></h3>
+      <div class="qa-a" id="qa1" role="region" aria-labelledby="qb1"><p>It handles repeat work across your tools: replying to new leads, sending follow-ups and reminders, updating your CRM and sheets, and drafting reports. You decide what it does, and you approve anything important.</p></div></li>
+    <li class="qa"><h3><button class="qa-q" type="button" aria-expanded="false" aria-controls="qa2" id="qb2"><span class="qa-n">02</span>Do I need technical skills?<span class="qa-i" aria-hidden="true"></span></button></h3>
+      <div class="qa-a" id="qa2" role="region" aria-labelledby="qb2"><p>No. We build, connect and maintain everything. Your team gets plain-language training, and you stay in control of every workflow.</p></div></li>
+    <li class="qa"><h3><button class="qa-q" type="button" aria-expanded="false" aria-controls="qa3" id="qb3"><span class="qa-n">03</span>What happens on the free audit?<span class="qa-i" aria-hidden="true"></span></button></h3>
+      <div class="qa-a" id="qa3" role="region" aria-labelledby="qb3"><p>On our call we’ll map your 3 most time-consuming tasks and estimate what automating them could save you each month. No jargon, no obligation.</p></div></li>
+    <li class="qa"><h3><button class="qa-q" type="button" aria-expanded="false" aria-controls="qa4" id="qb4"><span class="qa-n">04</span>How long until my agent is live?<span class="qa-i" aria-hidden="true"></span></button></h3>
+      <div class="qa-a" id="qa4" role="region" aria-labelledby="qb4"><p>Most agents go live within 14 days of the audit. At day 30 you get a plain-numbers report on hours saved and money earned.</p></div></li>
+    <li class="qa"><h3><button class="qa-q" type="button" aria-expanded="false" aria-controls="qa5" id="qb5"><span class="qa-n">05</span>Is my data safe?<span class="qa-i" aria-hidden="true"></span></button></h3>
+      <div class="qa-a" id="qa5" role="region" aria-labelledby="qb5"><p>Your data stays in your own accounts and tools. Each agent gets only the access it needs, and you can review or remove that access at any time.</p></div></li>
+    <li class="qa"><h3><button class="qa-q" type="button" aria-expanded="false" aria-controls="qa6" id="qb6"><span class="qa-n">06</span>What if it doesn’t save us time?<span class="qa-i" aria-hidden="true"></span></button></h3>
+      <div class="qa-a" id="qa6" role="region" aria-labelledby="qb6"><p>We measure every agent in hours saved and money earned. If the numbers don’t add up after 30 days, we rework the workflow with you until they do.</p></div></li>
+    <li class="qa"><h3><button class="qa-q" type="button" aria-expanded="false" aria-controls="qa7" id="qb7"><span class="qa-n">07</span>Do you work with businesses outside India?<span class="qa-i" aria-hidden="true"></span></button></h3>
+      <div class="qa-a" id="qa7" role="region" aria-labelledby="qb7"><p>Yes. We work with small businesses in India and around the world. Everything runs remotely, and we schedule calls in your time zone.</p></div></li>
+  </ul>
+</section>
+
+<!-- ============ CTA ============ -->
+<div class="cta-wrap">
+  <section class="cta" aria-labelledby="ctaTitle">
+    <svg class="cta-cap k1" viewBox="0 0 120 44" aria-hidden="true"><use href="#capsule"/></svg>
+    <svg class="cta-cap k2" viewBox="0 0 120 44" aria-hidden="true"><use href="#capsule"/></svg>
+    <svg class="cta-cap k3" viewBox="0 0 120 44" aria-hidden="true"><use href="#capsule"/></svg>
+    <p class="eyebrow">YOUR NEW WORKWEEK</p>
+    <h2 id="ctaTitle" data-words>Stop doing busywork.<br> Start <em>growing your business</em> —<br> one agent at a time.</h2>
+    <div class="cta-btns">
+      <a class="btn btn-orange" href="#audit" data-scroll>Book a free audit</a>
+      <a class="btn btn-ghost" href="#faq" data-scroll>Read the FAQ</a>
+    </div>
+    <ul class="cta-checks">
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg>Free workflow audit</li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg>Live in 30 days</li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg>No obligation</li>
+    </ul>
+  </section>
+</div>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer" id="footer" data-nav-dark>
+  <div class="ft-top">
+    <div class="ft-news">
+      <h3 id="newsTitle">Get one workflow idea a month</h3>
+      <form class="ft-form" id="newsForm" novalidate aria-labelledby="newsTitle">
+        <label class="sr-only" for="newsEmail">Email address</label>
+        <input id="newsEmail" type="email" placeholder="you@business.com" autocomplete="email" aria-describedby="newsMsg">
+        <button class="btn btn-orange" type="submit">Join</button>
+      </form>
+      <p class="ft-msg" id="newsMsg" aria-live="polite">No spam. Unsubscribe anytime.</p>
+    </div>
+    <div>
+      <div class="ft-cols">
+        <div><h4>SERVICES</h4><ul><li><a href="#story" data-scroll>AI agents</a></li><li><a href="#audit" data-scroll>Free workflow audit</a></li><li><a href="#qb5" data-scroll data-open-qa="5">Data and privacy</a></li></ul></div>
+        <div><h4>LEARN</h4><ul><li><a href="#story" data-scroll>How it works</a></li><li><a href="#formula" data-scroll>Results</a></li><li><a href="#ritual" data-scroll>Process</a></li></ul></div>
+        <div><h4>HELP</h4><ul><li><a href="#faq" data-scroll>FAQ</a></li><li><a href="#qb6" data-scroll data-open-qa="6">If it doesn’t save time</a></li><li><a href="#qb4" data-scroll data-open-qa="4">Time to go live</a></li></ul></div>
+      </div>
+      <div class="ft-fine" id="finePrint">
+        <p class="eyebrow">THE FINE PRINT</p>
+        <a href="#finePrint">Privacy Policy</a><a href="#finePrint">Terms &amp; Conditions</a><a href="#finePrint">Responsible AI</a><a href="mailto:hello@example.com">Contact us</a>
+      </div>
+    </div>
+  </div>
+  <div class="wordmark" aria-hidden="true"><img src="assets/images/brand/icon-reversed.png" alt="" width="240" height="188">asmionix</div>
+  <div class="ft-bar">
+    <span>© 2026 Asmionix. All rights reserved.</span>
+    <span class="serif">Where your business connects.</span>
+    <button type="button" id="toTop">Back to top <svg aria-hidden="true"><use href="#i-up"/></svg></button>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

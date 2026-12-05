@@ -1,0 +1,51 @@
+/* ============ RESPONSIVE ============ */
+@media (max-width:767px){
+  .st-features{grid-template-columns:repeat(2,1fr);gap:8px}
+  .st-features li{padding:12px}
+  .st-features p{display:none}
+}
+@media (max-width:767px){
+  .nav{top:10px}
+  .nav-pill{padding-left:16px}
+  .nav-links{display:none}
+  .nav-logo{margin-right:10px}
+  .hero-badge{display:none}
+  .hero-title{font-size:clamp(34px,11vw,52px);flex-direction:column;align-items:center}
+  .hero-bottle{height:clamp(170px,34vh,300px)}
+  .hero-cap.c1{right:calc(100% + 4px)}.hero-cap.c2,.hero-cap.c3{left:calc(100% + 6px)}
+  .hero-copy p{font-size:13.5px;max-width:34ch}
+  .hero-scroll{display:none}
+  .st-h2,.st-h3{top:16%}
+  .st-features{top:76px}
+  .st-chip{font-size:10.5px}
+  .formula{grid-template-columns:1fr;padding-top:110px}
+  .orbit{width:min(92vw,460px)}
+  .rt-stage{height:auto;padding:90px 0 40px;overflow:visible}
+  .rt-head{position:relative;left:auto;top:auto;transform:none;width:auto;padding:0 var(--gx);margin-bottom:28px}
+  .rt-view{position:relative;inset:auto;display:block;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-mask-image:none;mask-image:none;scrollbar-width:none}
+  .rt-view::-webkit-scrollbar{display:none}
+  .rt-track{padding:6px var(--gx) 26px}
+  .rt-card{width:76vw;scroll-snap-align:center}
+  .sw-cards{flex-direction:column;gap:46px}
+  .sw-card{width:min(100%,420px)}
+  .sw-agent{transform:none}
+  .sw-vs{position:relative;left:auto;top:auto;margin:-72px auto -72px}
+  .rv-grid,.buy,.faq,.ft-top{grid-template-columns:1fr}
+  .rv-left{position:relative;top:auto}
+  .rv-card{top:calc(84px + var(--i) * 10px);margin-bottom:16vh}
+  .gallery{position:relative;top:auto}
+  .trust{grid-template-columns:1fr}
+  .qa-a{padding:0 20px 20px 62px}
+  .ft-cols{grid-template-columns:repeat(2,1fr)}
+  .ft-fine{grid-column:1}
+  .ft-bar{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .ft-bar button{justify-self:center}
+  .cta-cap.k1{left:4%;top:8%}.cta-cap.k2{right:2%;top:70%}.cta-cap.k3{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv-card{position:relative;top:auto;margin-bottom:16px}
+  .rt-stage{height:auto;padding:110px 0 60px;overflow:visible}
+  .rt-head{position:relative;left:auto;top:auto;transform:none;width:auto;padding:0 var(--gx);margin-bottom:28px}
+  .rt-view{position:relative;inset:auto;display:block;overflow-x:auto;-webkit-mask-image:none;mask-image:none}
+}

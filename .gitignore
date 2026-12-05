@@ -1,0 +1,9 @@
+node_modules/
+temporary screenshots/
+.tmp/
+.env
+.DS_Store
+Thumbs.db
+.venv/
+__pycache__/
+data/

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" preserveAspectRatio="xMidYMid slice">
+  <!-- Asmionix "blueprint lines" brand graphic: dashed lilac guides, indigo connectors, glass cards, mint hub. -->
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="46%" r="75%"><stop offset="0" stop-color="#2A1FB0"/><stop offset=".45" stop-color="#16106B"/><stop offset="1" stop-color="#08071A"/></radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#19C29A" stop-opacity=".45"/><stop offset=".4" stop-color="#5B4FE9" stop-opacity=".22"/><stop offset="1" stop-color="#5B4FE9" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glow2" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8F80FF" stop-opacity=".35"/><stop offset="1" stop-color="#8F80FF" stop-opacity="0"/></radialGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".14"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".04"/></linearGradient>
+    <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" fill="none" stroke="#E3DEFF" stroke-opacity=".07" stroke-width="1"/></pattern>
+    <g id="node"><circle r="9" fill="#08071A" stroke="#8F80FF" stroke-width="2.5"/></g>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect width="1920" height="1080" fill="url(#grid)"/>
+  <ellipse cx="300" cy="200" rx="520" ry="380" fill="url(#glow2)"/>
+  <ellipse cx="1660" cy="900" rx="560" ry="400" fill="url(#glow2)"/>
+
+  <!-- dashed guides -->
+  <g fill="none" stroke="#E3DEFF" stroke-opacity=".22" stroke-width="1.5" stroke-dasharray="6 10">
+    <path d="M0 290H1920M0 790H1920M420 0V1080M1500 0V1080"/>
+    <circle cx="960" cy="540" r="250"/><circle cx="960" cy="540" r="380"/>
+  </g>
+
+  <!-- connectors -->
+  <g fill="none" stroke="#8F80FF" stroke-opacity=".75" stroke-width="3" stroke-linecap="round">
+    <path d="M590 210C760 210 800 380 960 540"/>
+    <path d="M590 540H960"/>
+    <path d="M590 870C760 870 800 700 960 540"/>
+    <path d="M1330 210C1160 210 1120 380 960 540"/>
+    <path d="M1330 540H960"/>
+    <path d="M1330 870C1160 870 1120 700 960 540"/>
+    <path d="M960 40V540M960 1040V540"/>
+  </g>
+  <g fill="#19C29A">
+    <circle cx="700" cy="232" r="4"/><circle cx="790" cy="300" r="4"/><circle cx="870" cy="420" r="4"/>
+    <circle cx="680" cy="540" r="4"/><circle cx="770" cy="540" r="4"/><circle cx="860" cy="540" r="4"/>
+    <circle cx="700" cy="848" r="4"/><circle cx="790" cy="780" r="4"/><circle cx="870" cy="660" r="4"/>
+    <circle cx="1220" cy="232" r="4"/><circle cx="1130" cy="300" r="4"/><circle cx="1050" cy="420" r="4"/>
+    <circle cx="1240" cy="540" r="4"/><circle cx="1150" cy="540" r="4"/><circle cx="1060" cy="540" r="4"/>
+    <circle cx="1220" cy="848" r="4"/><circle cx="1130" cy="780" r="4"/><circle cx="1050" cy="660" r="4"/>
+    <circle cx="960" cy="140" r="4"/><circle cx="960" cy="260" r="4"/><circle cx="960" cy="820" r="4"/><circle cx="960" cy="940" r="4"/>
+  </g>
+
+  <!-- glass cards (left: build, right: run) -->
+  <g>
+    <g transform="translate(250 150)"><rect width="340" height="120" rx="26" fill="url(#card)" stroke="#E3DEFF" stroke-opacity=".28" stroke-width="2"/><rect x="26" y="30" width="60" height="60" rx="16" fill="#5B4FE9" fill-opacity=".55"/><rect x="108" y="40" width="170" height="14" rx="7" fill="#F5F3FF" fill-opacity=".8"/><rect x="108" y="68" width="120" height="10" rx="5" fill="#F5F3FF" fill-opacity=".35"/></g>
+    <g transform="translate(250 480)"><rect width="340" height="120" rx="26" fill="url(#card)" stroke="#E3DEFF" stroke-opacity=".28" stroke-width="2"/><rect x="26" y="30" width="60" height="60" rx="16" fill="#8F80FF" fill-opacity=".5"/><rect x="108" y="40" width="150" height="14" rx="7" fill="#F5F3FF" fill-opacity=".8"/><rect x="108" y="68" width="140" height="10" rx="5" fill="#F5F3FF" fill-opacity=".35"/></g>
+    <g transform="translate(250 810)"><rect width="340" height="120" rx="26" fill="url(#card)" stroke="#E3DEFF" stroke-opacity=".28" stroke-width="2" stroke-dasharray="8 8"/><rect x="26" y="30" width="60" height="60" rx="16" fill="#5B4FE9" fill-opacity=".3"/><path d="M56 46v28M42 60h28" stroke="#F5F3FF" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/><rect x="108" y="40" width="130" height="14" rx="7" fill="#F5F3FF" fill-opacity=".8"/><rect x="108" y="68" width="110" height="10" rx="5" fill="#F5F3FF" fill-opacity=".35"/></g>
+    <g transform="translate(1330 150)"><rect width="340" height="120" rx="26" fill="url(#card)" stroke="#E3DEFF" stroke-opacity=".28" stroke-width="2"/><rect x="26" y="30" width="60" height="60" rx="16" fill="#19C29A" fill-opacity=".45"/><rect x="108" y="40" width="160" height="14" rx="7" fill="#F5F3FF" fill-opacity=".8"/><rect x="108" y="68" width="130" height="10" rx="5" fill="#F5F3FF" fill-opacity=".35"/></g>
+    <g transform="translate(1330 480)"><rect width="340" height="120" rx="26" fill="url(#card)" stroke="#E3DEFF" stroke-opacity=".28" stroke-width="2"/><rect x="26" y="30" width="60" height="60" rx="16" fill="#5B4FE9" fill-opacity=".55"/><rect x="108" y="40" width="120" height="14" rx="7" fill="#F5F3FF" fill-opacity=".8"/><rect x="108" y="68" width="150" height="10" rx="5" fill="#F5F3FF" fill-opacity=".35"/></g>
+    <g transform="translate(1330 810)"><rect width="340" height="120" rx="26" fill="url(#card)" stroke="#E3DEFF" stroke-opacity=".28" stroke-width="2"/><rect x="26" y="30" width="60" height="60" rx="16" fill="#19C29A" fill-opacity=".45"/><rect x="108" y="40" width="170" height="14" rx="7" fill="#F5F3FF" fill-opacity=".8"/><rect x="108" y="68" width="100" height="10" rx="5" fill="#F5F3FF" fill-opacity=".35"/></g>
+  </g>
+  <g>
+    <use href="#node" x="590" y="210"/><use href="#node" x="590" y="540"/><use href="#node" x="590" y="870"/>
+    <use href="#node" x="1330" y="210"/><use href="#node" x="1330" y="540"/><use href="#node" x="1330" y="870"/>
+  </g>
+
+  <!-- hub -->
+  <ellipse cx="960" cy="540" rx="360" ry="360" fill="url(#glow)"/>
+  <circle cx="960" cy="540" r="120" fill="#08071A" fill-opacity=".55" stroke="#8F80FF" stroke-opacity=".6" stroke-width="2.5"/>
+  <g transform="translate(960 540)" fill="none" stroke-linecap="round" stroke-width="22">
+    <path d="M-66 -50H-44C-30 -50 -22 -42 0 0C-22 42 -30 50 -44 50H-66" stroke="#F5F3FF"/>
+    <path d="M66 -50H44C30 -50 22 -42 0 0C22 42 30 50 44 50H66" stroke="#8F80FF"/>
+    <circle r="22" fill="#19C29A" stroke="#08071A" stroke-width="7"/>
+  </g>
+</svg>

@@ -1,0 +1,7 @@
+/* ============ MARQUEE ============ */
+.marquee{position:relative;z-index:3;background:var(--cream);padding:clamp(28px,6vh,70px) 0 clamp(16px,4vh,40px);overflow-x:clip}
+.mq-row{display:flex;white-space:nowrap;will-change:transform}
+.mq-row span{display:inline-flex;align-items:center;flex:none}
+.mq-1{font:800 clamp(40px,5.7vw,108px)/1.1 var(--f-display);letter-spacing:-.045em;color:var(--green)}
+.mq-2{font:400 clamp(42px,5.9vw,112px)/1.1 var(--f-serif);font-style:italic;letter-spacing:-.02em;color:var(--orange);margin-top:-.08em}
+.mq-row svg{width:.72em;height:.72em;margin:0 .22em;flex:none}

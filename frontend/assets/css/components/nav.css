@@ -1,0 +1,23 @@
+/* ============ NAV ============ */
+.nav{position:fixed;top:14px;left:0;right:0;z-index:100;display:flex;justify-content:center;pointer-events:none}
+.nav-pill{pointer-events:auto;display:flex;align-items:center;gap:4px;padding:4px 4px 4px 16px;border-radius:999px;
+  background:rgba(241,239,254,.58);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);
+  box-shadow:inset 0 0 0 1px rgba(9,8,29,.09),0 10px 30px -18px rgba(25,20,50,.35);transition:background-color .45s var(--ease-out),box-shadow .45s,color .45s}
+.nav-logo{position:relative;display:block;margin-right:18px;border-radius:6px;line-height:0;transition:transform .3s var(--ease-spring)}
+.nav-logo img{display:block;height:19px;width:auto;transition:opacity .45s var(--ease-out)}
+.nav-logo .logo-rev{position:absolute;left:0;top:0;opacity:0}
+.nav-logo:hover{transform:translateY(-1px)}.nav-logo:active{transform:scale(.96)}
+.nav-links{display:flex;gap:0;list-style:none;margin:0 10px 0 0;padding:0}
+.nav-links a{display:block;padding:7px 9px;border-radius:999px;font:500 11.5px/1 var(--f-body);color:var(--ink);transition:background-color .25s,color .45s}
+.nav-links a:hover{background:rgba(9,8,29,.07)}
+.nav-links a:active{background:rgba(9,8,29,.13)}
+.nav a:focus-visible,.nav button:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.nav-buy{display:inline-flex;align-items:center;gap:9px;padding:3px 3px 3px 13px;border-radius:999px;background:var(--orange);color:#F7F6FF;
+  font:500 11.5px/1 var(--f-body);transition:transform .3s var(--ease-spring),box-shadow .3s;box-shadow:0 8px 18px -10px rgba(87,73,233,.9)}
+.nav-buy:hover{transform:translateY(-1px)}.nav-buy:active{transform:scale(.97)}
+.nav-buy-sub{display:inline-flex;align-items:center;gap:3px;padding:7px;border-radius:999px;background:rgba(255,255,255,.2);font-weight:600}
+.nav-buy-sub svg{width:10px;height:10px}
+.nav.is-dark .nav-pill{background:rgba(10,8,29,.62);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 10px 30px -18px rgba(0,0,0,.5)}
+.nav.is-dark .logo-full{opacity:0}.nav.is-dark .logo-rev{opacity:1}
+.nav.is-dark .nav-links a{color:#EAE6FE}
+.nav.is-dark .nav-links a:hover{background:rgba(255,255,255,.08)}

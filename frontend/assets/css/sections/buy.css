@@ -1,0 +1,24 @@
+/* ============ BUY ============ */
+.buy{position:relative;background:var(--cream);padding:clamp(60px,10vh,120px) var(--gx) clamp(70px,11vh,130px);display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(30px,5vw,90px);align-items:start}
+.gallery{position:sticky;top:90px}
+.g-main{position:relative;aspect-ratio:1;border-radius:24px;overflow:hidden;background:#B8B1E2;box-shadow:var(--sh-1)}
+.g-main img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s var(--ease-out),transform 1.2s var(--ease-out);transform:scale(1.04)}
+.g-main img.on{opacity:1;transform:scale(1)}
+/* brand infographics are 2:1, so show them whole on a lavender mat */
+.g-main img.fit,.g-thumb img.fit{object-fit:contain;background:var(--lavender);padding:0 3%}
+.g-badge{position:absolute;left:12px;top:12px;z-index:2;padding:6px 11px;border-radius:999px;background:rgba(241,239,254,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:500 10.5px/1 var(--f-body)}
+.g-thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+.g-thumb{aspect-ratio:1;padding:0;border:0;border-radius:12px;overflow:hidden;background:#B8B1E2;box-shadow:0 0 0 0 var(--green);outline-offset:2px;
+  transition:transform .3s var(--ease-spring),box-shadow .3s}
+.g-thumb img{width:100%;height:100%;object-fit:cover}
+.g-thumb:hover{transform:translateY(-2px)}.g-thumb:active{transform:scale(.96)}
+.g-thumb[aria-pressed="true"]{box-shadow:0 0 0 2px var(--cream),0 0 0 3.5px var(--green)}
+.g-thumb:focus-visible{outline:2px solid var(--orange)}
+.bb h2{margin:16px 0 16px;font:700 var(--fs-h3)/1 var(--f-display);letter-spacing:-.045em}
+.bb h2 em{display:block;font-family:var(--f-serif);font-style:italic;font-weight:400;color:var(--orange);letter-spacing:-.015em}
+.bb>p{margin:0;color:#3B3752;font-size:var(--fs-small);max-width:52ch}
+.bb-tags{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 22px;padding:0;list-style:none}
+.bb-tags li{padding:6px 11px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(9,8,29,.18);font-size:11px;line-height:1}
+.trust{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:10px;margin:16px 0 0;padding:0;list-style:none}
+.trust li{display:flex;align-items:center;gap:7px;font-size:11px;color:#3B3752}
+.trust svg{width:15px;height:15px;color:var(--orange)}

@@ -1,0 +1,43 @@
+/* ============ SWAP ============ */
+.swap{position:relative;background:var(--cream);padding:clamp(80px,14vh,160px) var(--gx) clamp(60px,10vh,120px);text-align:center}
+.swap h2{margin:18px 0 12px;font:700 var(--fs-h3)/1 var(--f-display);letter-spacing:-.045em}
+.swap h2 em{font-family:var(--f-serif);font-style:italic;font-weight:400;color:var(--orange);letter-spacing:-.015em}
+.swap .sub{margin:0;color:#3B3752;font-size:var(--fs-small)}
+.sw-cards{position:relative;display:flex;justify-content:center;align-items:center;gap:clamp(26px,3.4vw,52px);margin-top:clamp(40px,7vh,80px);text-align:left}
+.sw-card{width:clamp(280px,31.5vw,430px);border-radius:24px;padding:22px 26px 28px}
+.sw-shelf-card{background:var(--card);box-shadow:inset 0 0 0 1px rgba(9,8,29,.07),var(--sh-1)}
+.sw-agent{background:var(--green);color:#EAE6FE;padding-top:14px;padding-bottom:26px;box-shadow:var(--sh-3);transform:translateY(-14px);position:relative}
+.sw-label{display:block;margin:14px 0 6px;font:500 9.5px/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:#454061}
+.sw-agent .sw-label{color:var(--gold)}
+.sw-big{display:flex;align-items:baseline;gap:8px;margin:0 0 14px;font:700 clamp(40px,4.4vw,64px)/1 var(--f-display);letter-spacing:-.05em}
+.sw-big small{font:500 clamp(12px,1vw,14px)/1 var(--f-body);letter-spacing:0;color:#3B3752}
+.sw-agent .sw-big small{color:rgba(234,230,254,.85)}
+.strike{position:relative;display:inline-block}
+.strike svg{position:absolute;left:-6%;top:28%;width:112%;height:50%;overflow:visible}
+.sw-rows{margin:0;padding:0;list-style:none}
+.sw-rows li{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid rgba(9,8,29,.11);font-size:12.5px;color:#3B3752}
+.sw-agent .sw-rows li{border-color:rgba(234,230,254,.1);color:rgba(234,230,254,.82)}
+.sw-rows b{display:inline-flex;align-items:center;gap:8px;font:600 13px/1 var(--f-body);color:var(--ink)}
+.sw-agent .sw-rows b{color:#F0EDFE;font-size:14px}
+.ic-x,.ic-ok{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;flex:none}
+.ic-x{background:rgba(24,22,34,.07)}.ic-x svg{width:8px;height:8px;color:#454061}
+.ic-ok{background:var(--orange)}.ic-ok svg{width:9px;height:9px;color:#FFFFFF}
+.sw-vs{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--card-hi);display:grid;place-items:center;
+  font:italic 400 17px/1 var(--f-serif);color:var(--orange);box-shadow:var(--sh-2);z-index:2}
+.sw-pill{position:absolute;right:16px;top:16px;padding:7px 11px;border-radius:999px;background:var(--mustard);color:var(--green);font:600 10.5px/1 var(--f-body)}
+.sw-agent-art{display:flex;justify-content:center;padding-top:6px;position:relative}
+.sw-agent-art::before{content:"";position:absolute;left:50%;top:55%;width:200px;height:200px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(234,230,254,.18),rgba(234,230,254,0))}
+.sw-agent-art{padding:26px 0 8px}
+.sw-agent-tile{position:relative;width:clamp(84px,8vw,108px);aspect-ratio:1;border-radius:28%;display:grid;place-items:center;background:#FFFFFF;
+  box-shadow:0 0 0 6px rgba(234,230,254,.08),0 18px 40px -12px rgba(91,79,233,.65)}
+.sw-agent-tile svg{width:62%;height:62%}
+.sw-agent .btn{width:100%;margin-top:22px}
+.foot-note{margin:clamp(24px,4vh,40px) 0 0;font-size:11px;color:#454061}
+/* separate-tools illustration: nine app icons, slightly scattered */
+.tool-tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 10px;margin:6px 0 0;padding:4px 2px 2px;list-style:none}
+.tt{width:62px;display:flex;flex-direction:column;align-items:center;gap:6px;transform:translateY(var(--y,0)) rotate(var(--r,0))}
+.tt-ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#FFFFFF;
+  box-shadow:inset 0 0 0 1px rgba(9,8,29,.06),0 1px 2px rgba(42,35,85,.08),0 6px 14px -6px rgba(42,35,85,.28)}
+.tt-ic svg{width:24px;height:24px}
+.tt-n{font:600 9.5px/1 var(--f-body);color:#454061;white-space:nowrap}
+@media (max-width:560px){.tool-tiles{gap:12px 6px}.tt{width:52px}.tt-ic{width:38px;height:38px;border-radius:11px}.tt-ic svg{width:21px;height:21px}.tt-n{font-size:8.5px}}
