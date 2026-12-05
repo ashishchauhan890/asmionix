@@ -1,7 +1,7 @@
 /* Free workflow audit form: checks fields in the browser, then sends them to POST /api/audit. */
 import { $, $$ } from '../lib/utils.js';
 import { rules } from '../lib/validation.js';
-import { postJSON, OFFLINE_MSG } from '../lib/api.js';
+import { postJSON, OFFLINE_MSG, NO_BACKEND_MSG, isNoBackend } from '../lib/api.js';
 
 export function initAudit() {
   const form = $('#auditForm');
@@ -68,7 +68,7 @@ export function initAudit() {
       const first = fields.find((f) => errors[f.dataset.key]);
       if (first) control(first).focus();
     } else {
-      status.textContent = res.status === 0 ? OFFLINE_MSG : res.data.error || 'Something went wrong on our side. Try again in a minute.';
+      status.textContent = res.status === 0 ? OFFLINE_MSG : isNoBackend(res.status) ? NO_BACKEND_MSG : res.data.error || 'Something went wrong on our side. Try again in a minute.';
     }
   });
 }

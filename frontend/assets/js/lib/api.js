@@ -16,3 +16,7 @@ export async function postJSON(url, body) {
 }
 
 export const OFFLINE_MSG = 'We couldn’t reach the server. Check your connection and try again.';
+
+// On a static-only deploy (no Python backend) the API answers 404/405.
+export const isNoBackend = (status) => status === 404 || status === 405;
+export const NO_BACKEND_MSG = 'Online requests open soon. Please check back in a few days.';

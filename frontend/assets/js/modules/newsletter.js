@@ -1,7 +1,7 @@
 /* Footer newsletter form: sends the email to POST /api/newsletter. */
 import { $ } from '../lib/utils.js';
 import { rules } from '../lib/validation.js';
-import { postJSON, OFFLINE_MSG } from '../lib/api.js';
+import { postJSON, OFFLINE_MSG, NO_BACKEND_MSG, isNoBackend } from '../lib/api.js';
 
 export function initNewsletter() {
   const form = $('#newsForm');
@@ -24,7 +24,7 @@ export function initNewsletter() {
       input.value = '';
     } else {
       msg.className = 'ft-msg err';
-      msg.textContent = res.status === 0 ? OFFLINE_MSG : (res.data.errors && res.data.errors.email) || 'Something went wrong on our side. Try again in a minute.';
+      msg.textContent = res.status === 0 ? OFFLINE_MSG : isNoBackend(res.status) ? NO_BACKEND_MSG : (res.data.errors && res.data.errors.email) || 'Something went wrong on our side. Try again in a minute.';
     }
   });
 }

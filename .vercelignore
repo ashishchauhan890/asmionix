@@ -1,0 +1,10 @@
+# Static deploy: only frontend/ is served (see vercel.json)
+backend/
+data/
+.venv/
+node_modules/
+temporary screenshots/
+brand_assets/
+clone website assets/
+screenshot.mjs
+serve.mjs

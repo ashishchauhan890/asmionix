@@ -27,6 +27,12 @@ Tests and screenshots:
 npm install && node screenshot.mjs http://localhost:3000 [label] # saved to temporary screenshots/
 ```
 
+## Deploy (Vercel)
+
+`vercel.json` deploys **`frontend/` as a static site** with no build step. Import the GitHub repo in Vercel and keep the defaults; every push to `main` redeploys.
+
+The Python backend isn't part of this deploy yet. On the live site the two forms reply "Online requests open soon" instead of saving. To make them work, the backend needs to run as a Vercel function, and leads must go to permanent storage (a database, Google Sheet or CRM), because Vercel doesn't keep the SQLite file.
+
 ## API
 
 | Endpoint | What it does |
