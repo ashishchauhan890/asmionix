@@ -16,7 +16,7 @@ import _forms  # noqa: E402
 ENV = {"SHEETS_WEBHOOK_URL": "https://script.google.com/macros/s/x/exec", "SHEETS_WEBHOOK_SECRET": "s3cret"}
 GOOD = {
     "name": "Asha Rao", "email": "Asha@Clinic.in", "business": "Smile Dental", "country": "India",
-    "team_size": "2–10", "tasks": "Replying to WhatsApp leads", "phone": "+91 98765 43210", "newsletter": True,
+    "team_size": "2–10", "tasks": "Replying to WhatsApp leads", "phone": "98765 43210", "phone_code": "+91", "newsletter": True,
 }
 
 

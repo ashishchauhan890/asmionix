@@ -9,7 +9,7 @@ from app import create_app  # noqa: E402
 
 GOOD = {
     "name": "Asha Rao", "email": "Asha@Clinic.in", "business": "Smile Dental", "country": "India",
-    "team_size": "2–10", "tasks": "Replying to WhatsApp leads", "phone": "+91 98765 43210", "newsletter": True,
+    "team_size": "2–10", "tasks": "Replying to WhatsApp leads", "phone": "98765 43210", "phone_code": "+91", "newsletter": True,
 }
 
 
@@ -54,6 +54,7 @@ class ApiTest(unittest.TestCase):
         rows = self.store.list_audits()
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["email"], "asha@clinic.in")
+        self.assertEqual(rows[0]["phone"], "+91 9876543210")  # code + digits
         self.assertEqual(len(self.store.list_newsletter()), 1)  # opted in
         self.assertEqual([a["id"] for a in self.notifier.audits], [rows[0]["id"]])  # owner notified once
         self.assertEqual(self.notifier.audits[0]["business"], "Smile Dental")
@@ -65,6 +66,19 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(set(r.get_json()["errors"]), {"email", "country", "tasks"})
         self.assertEqual(self.store.list_audits(), [])
         self.assertEqual(self.notifier.audits, [])  # invalid requests send no email
+
+    def test_phone_rules(self):
+        def phone_error(**over):
+            r = self.client.post("/api/audit", json={**GOOD, **over})
+            return (r.get_json().get("errors") or {}).get("phone")
+        self.assertIsNone(phone_error(phone="", phone_code=""))               # optional
+        self.assertIsNone(phone_error(phone="07911 123456", phone_code="+44"))  # leading 0 dropped
+        self.assertIsNone(phone_error(phone="(415) 555-0134", phone_code="+1"))
+        self.assertIn("10-digit", phone_error(phone="98765", phone_code="+91"))
+        self.assertIn("10-digit", phone_error(phone="98765432101", phone_code="+91"))
+        self.assertIn("8 to 9 digit", phone_error(phone="5012", phone_code="+971"))
+        self.assertIn("digits only", phone_error(phone="+91 98765 43210", phone_code="+91"))
+        self.assertIn("country code", phone_error(phone="98765 43210", phone_code="+999"))
 
     def test_audit_rejects_non_json(self):
         self.assertEqual(self.client.post("/api/audit", data="x").status_code, 400)

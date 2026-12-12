@@ -116,7 +116,7 @@ class NotifyTest(unittest.TestCase):
         api_store = Storage(self.dir / "api.db")
         app = create_app(self.dir / "api.db", notifier=AuditNotifier(api_store, CONFIGURED, sender=lambda m, s: self.sent.append(m)),
                          to_sheet=lambda kind, data: None)
-        r = app.test_client().post("/api/audit", json={**LEAD, "newsletter": False})
+        r = app.test_client().post("/api/audit", json={**LEAD, "phone": "98765 43210", "phone_code": "+91", "newsletter": False})
         self.assertEqual(r.status_code, 201)
         audit_id = r.get_json()["id"]
         for _ in range(100):  # the email goes out on a background thread; wait until its status is saved
