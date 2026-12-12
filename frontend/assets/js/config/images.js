@@ -22,7 +22,7 @@ export const IMAGES = {
   // used only with the client's permission. Until then each shows a neutral placeholder.
   av1: 'assets/images/clients/rahul-mehta.jpg', av2: 'assets/images/clients/amit-desai.jpg',
   av3: 'assets/images/clients/emily-carter.jpg', av4: 'assets/images/clients/daniel-muller.jpg',
-  av5: 'assets/images/clients/sofia-ramirez.jpg', av6: 'assets/images/clients/placeholder.svg',
+  av5: 'assets/images/clients/sofia-ramirez.jpg', av6: 'assets/images/clients/hiroshi-tanaka.jpg',
 };
 
 export function applyImages() {
