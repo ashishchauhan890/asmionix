@@ -5,7 +5,6 @@ On Vercel there is no database: each valid submission goes straight to the Googl
 """
 import json
 import sys
-from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -40,28 +39,28 @@ def process(kind, data):
     return 201, {"ok": True}
 
 
-def make_handler(kind):
-    class Handler(BaseHTTPRequestHandler):
-        def _send(self, status, payload):
-            body = json.dumps(payload).encode()
-            self.send_response(status)
-            self.send_header("Content-Type", "application/json")
-            self.send_header("Cache-Control", "no-store")
-            self.send_header("Content-Length", str(len(body)))
-            self.end_headers()
-            self.wfile.write(body)
+class FormRequests:
+    """Mixed into each function's `handler` class; the class sets KIND to 'audit' or 'newsletter'."""
+    KIND = ""
 
-        def do_POST(self):
-            length = int(self.headers.get("Content-Length") or 0)
-            if length > MAX_BODY:
-                return self._send(413, {"ok": False, "error": "That message is too long."})
-            try:
-                data = json.loads(self.rfile.read(length) or b"null")
-            except ValueError:
-                data = None
-            self._send(*process(kind, data))
+    def _send(self, status, payload):
+        body = json.dumps(payload).encode()
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
 
-        def do_GET(self):
-            self._send(405, {"ok": False, "error": "Method not allowed."})
+    def do_POST(self):
+        length = int(self.headers.get("Content-Length") or 0)
+        if length > MAX_BODY:
+            return self._send(413, {"ok": False, "error": "That message is too long."})
+        try:
+            data = json.loads(self.rfile.read(length) or b"null")
+        except ValueError:
+            data = None
+        self._send(*process(self.KIND, data))
 
-    return Handler
+    def do_GET(self):
+        self._send(405, {"ok": False, "error": "Method not allowed."})
