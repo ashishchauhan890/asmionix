@@ -1,5 +1,9 @@
-# Static deploy: only frontend/ is served (see vercel.json)
-backend/
+# Vercel serves frontend/ as static files (see vercel.json) and runs api/*.py as functions.
+# The functions need only these two backend modules; everything else stays out of the deploy.
+backend/*
+!backend/validation.py
+!backend/sheets.py
+integrations/
 data/
 .venv/
 node_modules/

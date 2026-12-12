@@ -6,9 +6,7 @@ Already real (from `brand_assets/`):
 
 | Key | File | What it shows |
 |---|---|---|
-| `meadow` | `blueprint-scene.svg` | Brand "blueprint lines" graphic: glass cards, indigo connectors, mint hub (expanding section) |
 | `g1`–`g4` | `content/ai-team-*.jpg`, `content/workflow-infographic-*.jpg` | The AI-team and workflow infographics, light and dark (plans gallery) |
-| `g5` | `blueprint-scene.svg` | Same blueprint graphic |
 | logos | `brand/logo-fullcolor.png`, `brand/logo-reversed.png`, `brand/icon-*.png` | Nav, checkout, favicon |
 
 Still placeholders (placehold.co in lilac/indigo). Drop the real photo in this folder and point the key at it:

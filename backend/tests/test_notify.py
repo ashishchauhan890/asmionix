@@ -114,7 +114,8 @@ class NotifyTest(unittest.TestCase):
 
     def test_api_triggers_notification_in_background(self):
         api_store = Storage(self.dir / "api.db")
-        app = create_app(self.dir / "api.db", notifier=AuditNotifier(api_store, CONFIGURED, sender=lambda m, s: self.sent.append(m)))
+        app = create_app(self.dir / "api.db", notifier=AuditNotifier(api_store, CONFIGURED, sender=lambda m, s: self.sent.append(m)),
+                         to_sheet=lambda kind, data: None)
         r = app.test_client().post("/api/audit", json={**LEAD, "newsletter": False})
         self.assertEqual(r.status_code, 201)
         audit_id = r.get_json()["id"]

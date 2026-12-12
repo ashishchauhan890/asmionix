@@ -26,7 +26,9 @@ class ApiTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.notifier = FakeNotifier()
-        self.app = create_app(Path(self.tmp.name) / "test.db", notifier=self.notifier)
+        self.sheet_rows = []  # what would go to the Google Sheet (sheets.py itself is covered in test_sheets.py)
+        self.app = create_app(Path(self.tmp.name) / "test.db", notifier=self.notifier,
+                              to_sheet=lambda kind, data: self.sheet_rows.append((kind, data)))
         self.client = self.app.test_client()
         self.store = self.app.config["STORE"]
 
@@ -55,6 +57,7 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(len(self.store.list_newsletter()), 1)  # opted in
         self.assertEqual([a["id"] for a in self.notifier.audits], [rows[0]["id"]])  # owner notified once
         self.assertEqual(self.notifier.audits[0]["business"], "Smile Dental")
+        self.assertEqual([(k, d["email"]) for k, d in self.sheet_rows], [("audit", "asha@clinic.in")])
 
     def test_audit_validation(self):
         r = self.client.post("/api/audit", json={**GOOD, "email": "nope", "country": "Mars", "tasks": "  "})
@@ -71,6 +74,7 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(r.status_code, 201)
         self.assertEqual(self.store.list_audits(), [])
         self.assertEqual(self.notifier.audits, [])  # bots send no email
+        self.assertEqual(self.sheet_rows, [])  # and add no row
 
     def test_too_large(self):
         r = self.client.post("/api/audit", json={**GOOD, "tasks": "x" * 40000})
@@ -82,6 +86,7 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(r.status_code, 200)
         self.assertFalse(r.get_json()["new"])
         self.assertEqual(self.client.post("/api/newsletter", json={"email": "bad"}).status_code, 422)
+        self.assertEqual(self.sheet_rows, [("newsletter", {"email": "a@b.co"})])  # one row, no duplicate
 
 
 if __name__ == "__main__":

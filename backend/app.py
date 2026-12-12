@@ -2,21 +2,25 @@
 
 Serves the static frontend (frontend/) and the JSON API used by its two forms:
   POST /api/audit        free workflow audit request  -> saved to SQLite + email to NOTIFY_TO (see notify.py)
-  POST /api/newsletter   "one workflow idea a month"   -> saved to SQLite
+                                                         + a row in the Google Sheet (see sheets.py)
+  POST /api/newsletter   "one workflow idea a month"   -> saved to SQLite + a row in the Google Sheet
   GET  /api/health       liveness check
 
 Run:  .venv/Scripts/python backend/app.py      (Windows)
       .venv/bin/python backend/app.py          (macOS/Linux)
 Then open http://localhost:3000. Set PORT to use another port.
 """
+import logging
 import os
 import sys
+import threading
 from pathlib import Path
 
 from dotenv import load_dotenv
 from flask import Flask, jsonify, request, send_from_directory
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import sheets  # noqa: E402
 from notify import AuditNotifier  # noqa: E402
 from storage import Storage  # noqa: E402
 from validation import validate_audit, validate_newsletter  # noqa: E402
@@ -26,9 +30,26 @@ FRONTEND = ROOT / "frontend"
 load_dotenv(ROOT / ".env")  # secrets (SMTP password) live only in .env
 DEFAULT_DB = Path(os.environ.get("ASMIONIX_DB", ROOT / "data" / "asmionix.db"))
 OUTBOX = ROOT / "data" / "outbox"
+log = logging.getLogger("asmionix")
 
 
-def create_app(db_path=DEFAULT_DB, notifier=None):
+def sheet_in_background(kind, data):
+    """Copy a submission to the Google Sheet without making the visitor wait.
+    SQLite stays the record locally, so a failed sheet write is logged, not shown to the visitor."""
+    if not sheets.configured():
+        return
+
+    def run():
+        try:
+            sheets.send(kind, data)
+            log.info("%s added to the Google Sheet", kind)
+        except sheets.SheetsError as exc:
+            log.warning("%s not added to the Google Sheet: %s", kind, exc)
+
+    threading.Thread(target=run, daemon=True, name=f"sheet-{kind}").start()
+
+
+def create_app(db_path=DEFAULT_DB, notifier=None, to_sheet=sheet_in_background):
     app = Flask(__name__, static_folder=None)
     app.config["MAX_CONTENT_LENGTH"] = 32 * 1024  # forms are small; reject large bodies
     store = Storage(db_path)
@@ -57,6 +78,7 @@ def create_app(db_path=DEFAULT_DB, notifier=None):
         request_id = store.add_audit(clean)
         app.logger.info("audit request #%s saved", request_id)
         notifier.on_new_audit(store.get_audit(request_id))  # email now (CRM later), in the background
+        to_sheet("audit", clean)
         return jsonify(ok=True, id=request_id), 201
 
     @app.post("/api/newsletter")
@@ -68,6 +90,8 @@ def create_app(db_path=DEFAULT_DB, notifier=None):
         if errors:
             return jsonify(ok=False, errors=errors), 422
         is_new = store.add_newsletter(clean["email"])
+        if is_new:
+            to_sheet("newsletter", clean)
         return jsonify(ok=True, new=is_new), 201 if is_new else 200
 
     @app.errorhandler(413)
@@ -104,13 +128,13 @@ def create_app(db_path=DEFAULT_DB, notifier=None):
 
 
 if __name__ == "__main__":
-    import logging
     from notify import EmailSettings
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
     port = int(os.environ.get("PORT", 3000))
     settings = EmailSettings.from_env()
     missing = settings.missing
     print(f"Asmionix running at http://localhost:{port}")
+    print("Google Sheet: " + ("ON" if sheets.configured() else "OFF until SHEETS_WEBHOOK_URL and SHEETS_WEBHOOK_SECRET are set in .env"))
     if not settings.enabled:
         print("Audit emails: PAUSED (NOTIFY_ENABLED=false in .env; requests are still saved)")
     else:

@@ -196,7 +196,70 @@
     <div class="sun-rim" aria-hidden="true"></div>
     <div class="sun-media">
       <div class="sun-inner">
-        <img class="sun-photo" data-img="meadow" alt="A blueprint of one connected system: tool cards on either side linked by indigo connectors to a mint hub">
+        <svg class="sun-photo" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Example workflow: a new WhatsApp lead or a website form starts the AI agent, which sends a reply, books the call and saves the lead">
+  <!-- Asmionix "blueprint lines" brand graphic: dashed lilac guides, indigo connectors, glass cards, mint hub. -->
+  <defs>
+    <radialGradient id="bp-bg" cx="50%" cy="46%" r="75%"><stop offset="0" stop-color="#2A1FB0"/><stop offset=".45" stop-color="#16106B"/><stop offset="1" stop-color="#08071A"/></radialGradient>
+    <radialGradient id="bp-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#19C29A" stop-opacity=".45"/><stop offset=".4" stop-color="#5B4FE9" stop-opacity=".22"/><stop offset="1" stop-color="#5B4FE9" stop-opacity="0"/></radialGradient>
+    <radialGradient id="bp-glow2" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8F80FF" stop-opacity=".35"/><stop offset="1" stop-color="#8F80FF" stop-opacity="0"/></radialGradient>
+    <linearGradient id="bp-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".14"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".04"/></linearGradient>
+    <pattern id="bp-grid" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" fill="none" stroke="#E3DEFF" stroke-opacity=".07" stroke-width="1"/></pattern>
+    <g id="bp-node"><circle r="9" fill="#08071A" stroke="#8F80FF" stroke-width="2.5"/></g>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bp-bg)"/>
+  <rect width="1920" height="1080" fill="url(#bp-grid)"/>
+  <ellipse cx="300" cy="200" rx="520" ry="380" fill="url(#bp-glow2)"/>
+  <ellipse cx="1660" cy="900" rx="560" ry="400" fill="url(#bp-glow2)"/>
+
+  <!-- dashed guides -->
+  <g fill="none" stroke="#E3DEFF" stroke-opacity=".22" stroke-width="1.5" stroke-dasharray="6 10">
+    <path d="M0 290H1920M0 790H1920M210 0V1080M1710 0V1080"/>
+    <circle cx="960" cy="540" r="250"/><circle cx="960" cy="540" r="380"/>
+  </g>
+
+  <!-- connectors -->
+  <g fill="none" stroke="#8F80FF" stroke-opacity=".75" stroke-width="3" stroke-linecap="round">
+    <path d="M590 210C760 210 800 380 960 540"/>
+    <path d="M590 540H960"/>
+    <path d="M590 870C760 870 800 700 960 540"/>
+    <path d="M1330 210C1160 210 1120 380 960 540"/>
+    <path d="M1330 540H960"/>
+    <path d="M1330 870C1160 870 1120 700 960 540"/>
+    <path d="M960 40V540M960 1040V540"/>
+  </g>
+  <g fill="#19C29A">
+    <circle cx="700" cy="232" r="4"/><circle cx="790" cy="300" r="4"/><circle cx="870" cy="420" r="4"/>
+    <circle cx="680" cy="540" r="4"/><circle cx="770" cy="540" r="4"/><circle cx="860" cy="540" r="4"/>
+    <circle cx="700" cy="848" r="4"/><circle cx="790" cy="780" r="4"/><circle cx="870" cy="660" r="4"/>
+    <circle cx="1220" cy="232" r="4"/><circle cx="1130" cy="300" r="4"/><circle cx="1050" cy="420" r="4"/>
+    <circle cx="1240" cy="540" r="4"/><circle cx="1150" cy="540" r="4"/><circle cx="1060" cy="540" r="4"/>
+    <circle cx="1220" cy="848" r="4"/><circle cx="1130" cy="780" r="4"/><circle cx="1050" cy="660" r="4"/>
+    <circle cx="960" cy="140" r="4"/><circle cx="960" cy="260" r="4"/><circle cx="960" cy="820" r="4"/><circle cx="960" cy="940" r="4"/>
+  </g>
+
+  <!-- cards: left = what starts the workflow, right = what the agent does -->
+  <g>
+    <g transform="translate(250 150)"><rect width="340" height="120" rx="26" fill="url(#bp-card)" stroke="#E3DEFF" stroke-opacity=".28" stroke-width="2"/><rect x="24" y="28" width="64" height="64" rx="17" fill="#fff"/><use href="#ic-whatsapp" x="37" y="41" width="38" height="38"/><text class="bp-t" x="108" y="56">New lead</text><text class="bp-d" x="108" y="84">Message on WhatsApp</text></g>
+    <g transform="translate(250 480)"><rect width="340" height="120" rx="26" fill="url(#bp-card)" stroke="#E3DEFF" stroke-opacity=".28" stroke-width="2"/><rect x="24" y="28" width="64" height="64" rx="17" fill="#fff"/><use href="#ic-form" x="37" y="41" width="38" height="38"/><text class="bp-t" x="108" y="56">Form submitted</text><text class="bp-d" x="108" y="84">Enquiry from your website</text></g>
+    <g transform="translate(250 810)"><rect width="340" height="120" rx="26" fill="url(#bp-card)" stroke="#E3DEFF" stroke-opacity=".28" stroke-width="2" stroke-dasharray="8 8"/><rect x="24" y="28" width="64" height="64" rx="17" fill="#5B4FE9" fill-opacity=".55"/><path d="M56 46v28M42 60h28" stroke="#F5F3FF" stroke-width="3" stroke-linecap="round"/><text class="bp-t" x="108" y="56">Add your own</text><text class="bp-d" x="108" y="84">Any app you already use</text></g>
+    <g transform="translate(1330 150)"><rect width="340" height="120" rx="26" fill="url(#bp-card)" stroke="#E3DEFF" stroke-opacity=".28" stroke-width="2"/><rect x="24" y="28" width="64" height="64" rx="17" fill="#fff"/><use href="#ic-gmail" x="37" y="41" width="38" height="38"/><text class="bp-t" x="108" y="56">Reply sent</text><text class="bp-d" x="108" y="84">Personal email in Gmail</text></g>
+    <g transform="translate(1330 480)"><rect width="340" height="120" rx="26" fill="url(#bp-card)" stroke="#E3DEFF" stroke-opacity=".28" stroke-width="2"/><rect x="24" y="28" width="64" height="64" rx="17" fill="#fff"/><use href="#ic-calendar" x="37" y="41" width="38" height="38"/><text class="bp-t" x="108" y="56">Call booked</text><text class="bp-d" x="108" y="84">Slot in Google Calendar</text></g>
+    <g transform="translate(1330 810)"><rect width="340" height="120" rx="26" fill="url(#bp-card)" stroke="#E3DEFF" stroke-opacity=".28" stroke-width="2"/><rect x="24" y="28" width="64" height="64" rx="17" fill="#fff"/><use href="#ic-sheets" x="37" y="41" width="38" height="38"/><text class="bp-t" x="108" y="56">Lead saved</text><text class="bp-d" x="108" y="84">New row in Google Sheets</text></g>
+  </g>
+  <g>
+    <use href="#bp-node" x="590" y="210"/><use href="#bp-node" x="590" y="540"/><use href="#bp-node" x="590" y="870"/>
+    <use href="#bp-node" x="1330" y="210"/><use href="#bp-node" x="1330" y="540"/><use href="#bp-node" x="1330" y="870"/>
+  </g>
+
+  <!-- hub -->
+  <ellipse cx="960" cy="540" rx="360" ry="360" fill="url(#bp-glow)"/>
+  <circle cx="960" cy="540" r="120" fill="#08071A" fill-opacity=".55" stroke="#8F80FF" stroke-opacity=".6" stroke-width="2.5"/>
+  <g transform="translate(960 540)" fill="none" stroke-linecap="round" stroke-width="22">
+    <path d="M-66 -50H-44C-30 -50 -22 -42 0 0C-22 42 -30 50 -44 50H-66" stroke="#F5F3FF"/>
+    <path d="M66 -50H44C30 -50 22 -42 0 0C22 42 30 50 44 50H66" stroke="#8F80FF"/>
+    <circle r="22" fill="#19C29A" stroke="#08071A" stroke-width="7"/>
+  </g>
+</svg>
         <div class="sun-tint"></div>
         <div class="sun-shade"></div>
         <div class="sun-text">

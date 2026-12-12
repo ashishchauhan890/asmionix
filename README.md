@@ -31,5 +31,13 @@ npm install && node screenshot.mjs http://localhost:3000 [label] # saved to temp
 
 `vercel.json` deploys **`frontend/` as a static site** with no build step. Import the GitHub repo in Vercel and keep the defaults; every push to `main` redeploys.
 
-The Python backend isn't part of this deploy yet. On the live site the two forms reply "Online requests open soon" instead of saving. To make them work, the backend needs to run as a Vercel function, and leads must go to permanent storage (a database, Google Sheet or CRM), because Vercel doesn't keep the SQLite file.
+The two forms run as Vercel Python functions (`api/audit.py`, `api/newsletter.py`). Each valid submission becomes a row in the **Asmionix leads** Google Sheet: the "Audit requests" tab or the "Newsletter" tab. Locally, the Flask app saves to SQLite and copies each submission to the same sheet.
+
+### Google Sheet setup (once)
+
+1. Open the sheet, then **Extensions > Apps Script**. Paste `integrations/google-sheets/Code.gs`, set `SHEET_ID` (from the sheet URL) and set `SECRET` to your `SHEETS_WEBHOOK_SECRET`.
+2. **Deploy > New deployment > Web app**. Execute as: **Me**. Who has access: **Anyone**. Copy the `/exec` URL.
+3. Set `SHEETS_WEBHOOK_URL` and `SHEETS_WEBHOOK_SECRET` in `.env` (local) and in the Vercel project's environment variables, then redeploy.
+
+Only the server calls the script, never the browser, and the script ignores any call without the secret. Keep both values out of the repo.
 

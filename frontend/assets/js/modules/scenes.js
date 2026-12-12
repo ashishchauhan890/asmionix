@@ -5,7 +5,7 @@ import { lenis, setSunDark } from './scroll.js';
 function heroScene(motion) {
   if (!motion) return;
   const intro = gsap.timeline({ delay: 0.1 });
-  intro.from('.hero-a .line>span, .hero-b .line>span', { yPercent: 112, duration: 1.15, ease: 'power4.out', stagger: 0.08 })
+  intro.from('.hero-a .line>span, .hero-b .line>span', { yPercent: 130, duration: 1.15, ease: 'power4.out', stagger: 0.08 })
     .from('.hero-bottle', { y: 90, opacity: 0, duration: 1.4, ease: 'power3.out' }, 0.1)
     .from('.hero-cap', { scale: 0, opacity: 0, duration: 0.9, ease: 'back.out(1.8)', stagger: 0.12 }, 0.7)
     .from('.hero-badge, .hero-copy, .hero-scroll', { opacity: 0, y: 16, duration: 0.8, ease: 'power2.out', stagger: 0.08 }, 0.55);
