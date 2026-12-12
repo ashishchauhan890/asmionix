@@ -23,6 +23,7 @@
 .rv-top{display:flex;justify-content:space-between;align-items:flex-start}
 .rv-stars{display:inline-flex;gap:3px;padding-top:4px}
 .rv-stars svg{width:15px;height:15px;fill:currentColor}
+.rv-stars svg.off,.rv-stars .half .bg{opacity:.28} /* empty star / empty half of a half star */
 .rv-tag{padding:6px 10px;border-radius:999px;font:600 9px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase}
 .rv-card blockquote{margin:22px 0 26px;font:500 clamp(17px,1.75vw,25px)/1.35 var(--f-display);letter-spacing:-.018em}
 .rv-who{display:flex;align-items:center;gap:12px;padding-top:18px;border-top:1px solid currentColor;border-color:rgba(24,22,34,.12)}
