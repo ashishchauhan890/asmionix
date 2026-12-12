@@ -78,7 +78,9 @@ class ApiTest(unittest.TestCase):
         self.assertIn("10-digit", phone_error(phone="98765432101", phone_code="+91"))
         self.assertIn("8 to 9 digit", phone_error(phone="5012", phone_code="+971"))
         self.assertIn("digits only", phone_error(phone="+91 98765 43210", phone_code="+91"))
-        self.assertIn("country code", phone_error(phone="98765 43210", phone_code="+999"))
+        self.assertIn("country code", phone_error(phone="98765 43210", phone_code="91"))
+        self.assertIsNone(phone_error(phone="90 1234 5678", phone_code="+81"))   # any other code: 6-14 digits
+        self.assertIn("6 to 11 digit", phone_error(phone="1234567890123", phone_code="+9999"))
 
     def test_audit_rejects_non_json(self):
         self.assertEqual(self.client.post("/api/audit", data="x").status_code, 400)

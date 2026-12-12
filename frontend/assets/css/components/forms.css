@@ -23,9 +23,38 @@
 .field textarea:focus{outline:0;box-shadow:inset 0 0 0 1.5px var(--green),0 0 0 4px rgba(9,8,29,.1)}
 .field.err textarea{box-shadow:inset 0 0 0 1.5px var(--orange-deep)}
 .phone-row{display:flex;gap:6px}
-.phone-row select{flex:none;width:96px;padding:0 26px 0 12px;background-position:right 11px center;font-variant-numeric:tabular-nums}
 .phone-row input{flex:1;min-width:0}
-.field.err .phone-row select{box-shadow:inset 0 0 0 1px rgba(9,8,29,.18)}
+.dial-native{position:absolute!important;width:1px;height:1px;opacity:0;pointer-events:none}
+/* country-code picker: button (base) -> list panel (floating) */
+.dial{position:relative;flex:none}
+.dial-btn{display:flex;align-items:center;gap:7px;height:48px;padding:0 12px 0 10px;border:0;border-radius:var(--r-sm);background:var(--paper);color:var(--ink);
+  font:500 13.5px var(--f-body);font-variant-numeric:tabular-nums;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(9,8,29,.18);transition:box-shadow .2s}
+.dial-btn:hover{box-shadow:inset 0 0 0 1px rgba(9,8,29,.35)}
+.dial-btn:focus-visible,.dial.open .dial-btn{outline:0;box-shadow:inset 0 0 0 1.5px var(--green),0 0 0 4px rgba(9,8,29,.1)}
+.dial-btn:active .dial-chev{transform:translateY(1px)}
+.dial-iso{display:inline-grid;place-items:center;min-width:26px;height:20px;padding:0 4px;border-radius:6px;background:var(--lilac);color:var(--night);font:700 10px/1 var(--f-body);letter-spacing:.02em}
+.dial-chev{width:10px;height:6px;margin-left:2px;fill:none;stroke:var(--ink);stroke-width:1.4;transition:transform .3s var(--ease-spring)}
+.dial.open .dial-chev{transform:rotate(180deg)}
+.dial-pop{position:absolute;z-index:30;top:calc(100% + 8px);left:0;width:min(320px,calc(100vw - 2*var(--gx)));padding:8px;border-radius:var(--r-md);background:var(--paper);
+  box-shadow:0 0 0 1px rgba(9,8,29,.08),var(--sh-3);opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top left;transition:opacity .18s var(--ease-out),transform .32s var(--ease-spring)}
+.dial.up .dial-pop{top:auto;bottom:calc(100% + 8px);transform-origin:bottom left;transform:translateY(6px) scale(.98)}
+.dial.open .dial-pop{opacity:1;transform:none}
+.dial-search-wrap{position:relative;margin-bottom:6px}
+.dial-search-wrap svg{position:absolute;left:12px;top:50%;width:14px;height:14px;margin-top:-7px;fill:none;stroke:#6A5DB1;stroke-width:1.6;stroke-linecap:round;pointer-events:none}
+.field .dial-search{height:40px;padding:0 12px 0 34px;border-radius:10px;background:var(--lavender);font-size:13px;box-shadow:none}
+.field .dial-search:focus{box-shadow:inset 0 0 0 1.5px var(--green)}
+.dial-list{max-height:260px;margin:0;padding:0 2px 0 0;list-style:none;overflow-y:auto;overscroll-behavior:contain;scroll-behavior:auto;
+  scrollbar-width:thin;scrollbar-color:var(--mustard) transparent}
+.dial-list::-webkit-scrollbar{width:6px}.dial-list::-webkit-scrollbar-thumb{background:var(--mustard);border-radius:6px}
+.dial-list li{display:flex;align-items:center;gap:10px;height:40px;padding:0 10px;border-radius:10px;font-size:13px;cursor:pointer}
+.dial-list li.active{background:var(--lavender)}
+.dial-list li[aria-selected="true"]{background:var(--lilac);font-weight:600}
+.dial-list li.dial-last-top{position:relative;margin-bottom:9px}
+.dial-list li.dial-last-top::after{content:"";position:absolute;left:10px;right:10px;bottom:-5px;height:1px;background:var(--line)}
+.dial-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dial-num{color:var(--muted);font-variant-numeric:tabular-nums}
+.dial-empty{margin:6px 10px 8px;font-size:12.5px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.dial-pop,.dial-chev{transition:none}}
 .hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
 .audit-form{position:relative}
 .audit-form .check{margin-top:14px}
@@ -35,3 +64,4 @@
 .form-status.err{color:var(--orange-deep)}
 .form-status.ok{padding:12px 14px;border-radius:var(--r-sm);background:rgba(25,194,154,.1);box-shadow:inset 0 0 0 1px rgba(11,122,95,.25)}
 @media (max-width:560px){.fgrid.c2{grid-template-columns:1fr}}
+.field.err .dial-search{box-shadow:none}

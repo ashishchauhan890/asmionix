@@ -1,6 +1,8 @@
 /* Free workflow audit form: checks fields in the browser, then sends them to POST /api/audit. */
 import { $, $$ } from '../lib/utils.js';
-import { rules, phoneError, phoneDigits, PHONE_CODES, COUNTRY_CODE } from '../lib/validation.js';
+import { rules, phoneError, phoneDigits, COUNTRY_ISO } from '../lib/validation.js';
+import { COUNTRIES } from '../config/phone-codes.js';
+import { initDialPicker, codeOf } from './dial-picker.js';
 import { postJSON, OFFLINE_MSG, NO_BACKEND_MSG, isNoBackend } from '../lib/api.js';
 
 export function initAudit() {
@@ -14,6 +16,8 @@ export function initAudit() {
   const dial = $('#afDial');
   const phone = $('#afPhone');
   const country = $('#afCountry');
+  initDialPicker(dial);
+  const setDial = (iso) => { dial.value = iso; dial.dispatchEvent(new Event('dial:sync')); };
   let dialPicked = false; // once the visitor picks a code, the Country field stops changing it
 
   const setError = (f, msg) => {
@@ -25,7 +29,7 @@ export function initAudit() {
   const check = (f) => {
     const v = control(f).value;
     if (f.dataset.key === 'phone') {
-      const msg = phoneError(v, dial.value);
+      const msg = phoneError(v, codeOf(dial));
       setError(f, msg);
       return !msg;
     }
@@ -39,18 +43,24 @@ export function initAudit() {
   // Pasted "+44 7911 123456": move the code into the select. Otherwise keep only digits, spaces and dashes.
   phone.addEventListener('input', () => {
     let v = phone.value;
-    const m = v.trim().match(/^\+(\d{1,3})/);
-    if (m) {
-      const code = Object.keys(PHONE_CODES).find((c) => v.trim().replace(/[\s-]/g, '').startsWith(c) && c.length - 1 <= m[1].length);
-      if (code) { dial.value = code; dialPicked = true; v = v.trim().slice(1).replace(/^[\s-]*/, '').replace(new RegExp('^' + code.slice(1)), ''); }
+    const t = v.trim().replace(/[\s\-()]/g, '');
+    if (t.startsWith('+')) {
+      // longest matching code wins (+971 before +97...); keep the current country if it shares the code
+      const hits = COUNTRIES.filter((c) => t.startsWith(c[2])).sort((a, b) => b[2].length - a[2].length);
+      if (hits.length) {
+        const code = hits[0][2];
+        const pick = hits.find((c) => c[2] === code && c[0] === dial.value) || hits[0];
+        setDial(pick[0]); dialPicked = true;
+        v = t.slice(code.length);
+      }
     }
     phone.value = v.replace(/[^\d\s-]/g, '').replace(/^\s+/, '');
     if (phoneField.classList.contains('err')) check(phoneField);
   });
   dial.addEventListener('change', () => { dialPicked = true; if (phone.value) check(phoneField); });
   country.addEventListener('change', () => {
-    const code = COUNTRY_CODE[country.value];
-    if (code && !dialPicked) { dial.value = code; if (phone.value) check(phoneField); }
+    const iso = COUNTRY_ISO[country.value];
+    if (iso && !dialPicked) { setDial(iso); if (phone.value) check(phoneField); }
   });
 
   fields.forEach((f) => {
@@ -71,7 +81,7 @@ export function initAudit() {
     }
     const body = Object.fromEntries(fields.map((f) => [f.dataset.key, control(f).value.trim()]));
     body.phone = phoneDigits(phone.value);
-    body.phone_code = body.phone ? dial.value : '';
+    body.phone_code = body.phone ? codeOf(dial) : '';
     body.newsletter = $('#afNews').checked;
     body.website = $('#afWebsite').value; // honeypot
 
