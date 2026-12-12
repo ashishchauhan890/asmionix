@@ -20,7 +20,7 @@ export const IMAGES = {
   g4: 'assets/images/content/workflow-infographic-dark.jpg',
   // Client photos for the reviews section: assets/images/clients/<name>.jpg, square, at least 160×160,
   // used only with the client's permission. Until then each shows a neutral placeholder.
-  av1: 'assets/images/clients/rahul-mehta.jpg', av2: 'assets/images/clients/placeholder.svg',
+  av1: 'assets/images/clients/rahul-mehta.jpg', av2: 'assets/images/clients/amit-desai.jpg',
   av3: 'assets/images/clients/placeholder.svg', av4: 'assets/images/clients/placeholder.svg',
   av5: 'assets/images/clients/placeholder.svg', av6: 'assets/images/clients/placeholder.svg',
 };
